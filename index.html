@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cap marathon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cap marathon">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+<style>
+:root{--bg:#f1f5f7;--card:#fff;--ink:#0f1f2a;--mut:#5b6b77;--line:#d6dee4;--lake:#0b6e8f;--hot:#e8452c;--ok:#2a9d68;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c161d;--card:#13222c;--ink:#e7eef2;--mut:#93a5b2;--line:#25394a;--lake:#4cc3e8;--hot:#ff7a5c;--ok:#4fd19a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c161d;--card:#13222c;--ink:#e7eef2;--mut:#93a5b2;--line:#25394a;--lake:#4cc3e8;--hot:#ff7a5c;--ok:#4fd19a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Barlow',system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 16px 96px}
+h1,h2,.num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;margin:0}
+h1{font-size:36px;line-height:1.05}
+h2{font-size:22px;margin:24px 0 8px}
+.mut{color:var(--mut);font-size:14px;margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.s{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.s.d{opacity:.72}.s.rest,.s.walk{background:transparent;border-style:dashed}.s.race{border:2px solid var(--hot)}
+.sb{flex:1;min-width:0}
+.ck{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--lake);background:none;color:#fff;font-size:18px;cursor:pointer}
+.d .ck{background:var(--ok);border-color:var(--ok)}
+.sh{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.sh b{color:var(--ink)}
+.sh em{margin-left:auto;font-style:normal;font:700 20px 'Barlow Condensed',sans-serif;color:var(--lake)}
+.st{font-weight:600}
+.s p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.lg{display:flex;gap:8px;margin-top:8px}
+label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+input,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.b1{font:600 16px 'Barlow',sans-serif;background:var(--lake);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;width:100%;margin-top:10px}
+:root[data-theme="dark"] .b1{color:#06222c}
+.nv{display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px}
+.nv button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;width:44px;height:40px;font-size:20px;cursor:pointer}
+.nv div{text-align:center}
+.warn{border:1px solid var(--hot);background:color-mix(in srgb,var(--hot) 13%,var(--card));border-radius:14px;padding:12px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.tile .num{font-size:28px;display:block}
+.tile span{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:8px}
+svg{width:100%;height:auto;display:block}
+svg .b{fill:var(--line)}svg .b.p{fill:var(--lake)}svg .b.c{fill:var(--hot)}
+svg text{fill:var(--mut);font:11px 'Barlow',sans-serif}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+li{margin:4px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:14px 0;background:none;border:0;color:var(--mut);font:600 13.5px 'Barlow',sans-serif;cursor:pointer}
+nav .on{color:var(--lake);box-shadow:inset 0 3px var(--lake)}
+textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+.it{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.it span{flex:1;min-width:0}.it small{color:var(--mut)}
+.it button{background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+.b2{font:600 16px 'Barlow',sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;flex:1}
+.b1:disabled{opacity:.5}
+select.dy{width:auto;padding:2px 4px;font-weight:600;color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;line-height:1.3}
+.chip b{display:block}.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ed{display:flex;gap:6px;align-items:center;border:1px dashed var(--lake);border-radius:10px;padding:6px 8px;margin:14px 0 6px;background:var(--card)}
+.ed b{flex:1}.ed button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal small{color:var(--mut)}
+.cd{aspect-ratio:1/1.1;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;cursor:pointer;min-width:0}
+.cd b{font-size:12px}.cd span{font-size:11px;line-height:1.1}
+.cd.td{border-color:var(--lake);border-width:2px}.cd.sel{background:color-mix(in srgb,var(--lake) 20%,var(--card))}
+button.chip{font:inherit;font-size:12px;color:var(--ink);cursor:pointer;min-width:0}button.chip.ok{color:#fff}.chip.sel{outline:2px solid var(--lake);outline-offset:1px}
+</style>
+</head>
+<body>
+<main id="v"></main>
+<nav><button data-t="plan">Plan</button><button data-t="bilan">Bilan</button><button data-t="suivi">Suivi</button><button data-t="sante">Santé</button><button data-t="outils">Outils</button><button data-t="profil">Profil</button></nav>
+<script>
+const $=s=>document.querySelector(s);
+const f1=n=>String(Math.round(n*10)/10).replace(".",","),r5=n=>Math.round(n*2)/2;
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const dd=s=>new Date(s+"T12:00:00");
+const fd=(d,o)=>d.toLocaleDateString("fr-FR",o||{day:"numeric",month:"short"});
+const KEY="capmarathon.v1";
+const def=()=>({p:{taille:175,poids0:80,cible:75,age:"",sexe:"",kcal:"",inj:"",race:"2027-09-19",start:"2026-12-14",pasObj:8000,wake:"06:30",bed:"22:30",at:"18:00",rem:60},done:{},log:{},wt:[],food:{},meals:{},mem:[],vf:1,adv:null,mv:{},h:[],lay:{},steps:{},ph:[],ms:{},sleep:{},chat:[],chatD:"",shoes:[],races:[],pj:[],rep:null,theme:"auto",sleepT:{},sub:{},mood:{},med:{done:"",snooze:"",next:""},ratD:""});
+const mg=o=>{const d=def();return{...d,...o,p:{...d.p,...(o.p||{})}}};
+let S=def(),U={t:"plan",w:0},ref=null;
+try{const j=localStorage.getItem(KEY);if(j)S=mg(JSON.parse(j))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ try{const k=KEY+".snap."+iso(mon(new Date()));if(!localStorage.getItem(k)){localStorage.setItem(k,JSON.stringify({...S,ph:[]}));Object.keys(localStorage).filter(x=>x.startsWith(KEY+".snap.")).sort().slice(0,-4).forEach(x=>localStorage.removeItem(x))}}catch(e){}
+ if(ref)ref.set(S).catch(()=>{})};
+(async()=>{try{if(!window.claude)return;const db=await claude.use("db"),u=await claude.use("user");if(!db||!u)return;const id=await u.id();ref=db.doc("data/users/"+id+"/state");const s=await ref.get();if(s.exists){S=mg(JSON.parse(JSON.stringify(s.data())));render()}else if(!(s.metadata&&s.metadata.fromCache)){ref.set(S).catch(()=>{})}}catch(e){}})();
+
+const nW=()=>Math.max(4,Math.round((mon(dd(S.p.race))-mon(dd(S.p.start)))/6048e5)+1);
+const curW=()=>Math.min(nW(),Math.max(1,Math.round((mon(new Date())-mon(dd(S.p.start)))/6048e5)+1));
+// Injury history typed in Profil, passed to the AI prompts (empty by default).
+const who=()=>S.p.inj?", antécédents : "+String(S.p.inj).slice(0,120):"";
+const lw=()=>S.wt.length?S.wt[S.wt.length-1].kg:S.p.poids0;
+
+function wk(w,W){
+ const t=W-w,cut=w%4==0&&t>3,ph=w<=8?"Base":w<=W-8?"Construction":t>=3?"Spécifique":"Affûtage";
+ let lr=4.5+(w-1)*27.5/Math.max(W-4,1),E=Math.min(12,3.5+.22*w),B=Math.min(16,E*1.3);
+ if(t==2){lr=22;E*=.7;B*=.7}else if(t==1){lr=12;E*=.5;B*=.5}else if(cut){lr*=.75;E*=.8;B*=.8}
+ const v=t>0?S.vf:1;lr=r5(lr*v);E=r5(E*v);B=r5(B*v);
+ const rw="course continue";
+ const run=(d,km,ti)=>({id:w+"-"+d,d,k:"run",ti,km,de:rw+" · allure facile"+ezs()+", tu dois pouvoir parler"});
+ const o=(d,k,ti,de)=>({id:w+"-"+d,d,k,ti,de});
+ const s=[
+  t?o("Lun","str","Renfo cheville, mollets, fessiers","20’ : montées sur pointes ×15, équilibre sur un pied 30’’, pont fessier ×15, gainage 3×30’’."):o("Lun","rest","Repos","Jambes légères, hydrate-toi."),
+  t?run("Mar",E,"Course facile"):run("Mar",4,"Dernier footing"),
+  o("Mer","walk",t?"Marche rapide":"Marche facile",t?"Sans impact : "+Math.min(60,30+w)+"’ de marche rapide, à un rythme où tu peux parler.":"20’ de marche pour dérouiller les jambes."),
+  t==0?run("Jeu",3,"Footing de rappel"):S.vf>=.9&&w>=(S.vf>1?9:13)&&(S.vf>1||w%2)?{...run("Jeu",B,"Séance qualité"),de:"10’ facile, 3×8’ allure soutenue (7/10) avec 2’ de trot entre, 10’ facile"}:w>=3?run("Jeu",B,"Course facile 2"):o("Jeu","str","Renfo + marche rapide","Renfo 20’ puis marche rapide 30’."),
+  o("Ven","rest","Repos","Étire les mollets, roule la plante du pied sur une balle."),
+  t?{...run("Sam",lr,"Sortie longue"),de:(w>18?"Allure régulière et facile":rw)+(lr>=18?" · teste ton ravitaillement : 30 à 60 g de glucides par heure":"")}:o("Sam","rest","Repos","Marche 20’, prépare ton sac et ton ravitaillement."),
+  t?o("Dim","walk","Marche active ou repos","30 à 45’ de marche, sans forcer."):{id:w+"-Dim",d:"Dim",k:"race",ti:"MARATHON",km:42.2,de:"42,195 km. Pars lentement, marche aux ravitos, bois et mange tôt."}
+ ];
+ return{n:w,ph,s,km:s.filter(x=>x.k=="run").reduce((a,x)=>a+x.km,0)};
+}
+const pl0=()=>{const W=nW();return Array.from({length:W},(_,i)=>wk(i+1,W))};
+const pl=()=>pl0().map(x=>{const s2=x.s.map(s=>S.sub&&S.sub[s.id]?{...s,...S.sub[s.id],sub:1}:s);return {...x,s:s2,km:s2.filter(a=>a.k=="run").reduce((a,b)=>a+b.km,0)}});
+
+function chV(P,cur){const ac=x=>x.s.filter(s=>S.done[s.id]&&(s.k=="run"||s.k=="race")).reduce((a,s)=>a+(+(S.log[s.id]||{}).km||s.km),0),mx=Math.max(...P.map(x=>x.km),...P.map(ac),1),bw=300/P.length;
+ return `<svg viewBox="0 0 320 78" role="img" aria-label="Kilomètres de course par semaine, prévus et faits">`+P.map((x,i)=>{const h=52*x.km/mx,a=52*ac(x)/mx,X=10+i*bw;return `<rect class="b" x="${X+.5}" y="${62-h}" width="${bw-1.5}" height="${h}" rx="1.5"/><rect class="b ${x.n==cur?"c":"p"}" x="${X+bw*.25}" y="${62-a}" width="${bw*.5}" height="${a}" rx="1"/>`}).join("")+`<text x="10" y="76">Semaine 1</text><text x="310" y="76" text-anchor="end">Course</text></svg>`}
+
+function vPlan(){
+ const W=nW(),P=pl(),cur=curW(),w=Math.min(Math.max(U.w||cur,1),W),x=P[w-1];
+ const days=Math.ceil((dd(S.p.race)-new Date())/864e5);
+ const d0=mon(dd(S.p.start));d0.setDate(d0.getDate()+7*(w-1));
+ const dE=new Date(d0);dE.setDate(dE.getDate()+6);
+ const pn=Object.values(S.log).some(l=>l.pain>=4&&l.t&&(new Date()-dd(l.t))/864e5<=7)||(S.pj||[]).some(e=>e.n>=4&&(new Date()-dd(e.d))/864e5<=7);
+ const sess=(s,i)=>{const dt=new Date(d0);dt.setDate(dt.getDate()+i);const L=S.log[s.id]||{},dn=S.done[s.id],isR=s.k=="run"||s.k=="race";
+  return `<div class="s ${dn?"d":""} ${s.k}"><button class="ck" onclick="tgl('${s.id}')" aria-label="Séance faite">${dn?"✓":""}</button><div class="sb"><div class="sh"><select class="dy" onchange="mvD('${s.id}',this.value)" aria-label="Déplacer au jour">${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map((n,j)=>`<option value="${j}" ${j==i?"selected":""}>${n}</option>`).join("")}</select><span>${fd(dt)}</span>${s.km?`<em>${f1(s.km)} km</em>`:""}</div><div class="st">${s.sub?"🔁 ":""}${esc(s.ti)}</div><p>${esc(s.de)}</p><button class="b2" style="padding:4px 10px;font-size:13px;margin-top:4px" onclick="U.swW='list';U.sw=U.sw=='${s.id}'?'':'${s.id}';render()">${s.sub?"Changé · modifier":"Changer"}</button>${swPanel(s.id,'list')}${s.k=="str"?exoH(w):""}${L.km&&L.min?`<p><b>Fait : ${f1(L.km)} km en ${L.min} min, ${pc(L.min/L.km)} /km</b></p>`:""}${isR?`<div class="lg"><label>Km réels<input type="number" step="0.1" inputmode="decimal" value="${L.km??""}" onchange="lg('${s.id}','km',this.value)"></label><label>Durée (min)<input type="number" inputmode="numeric" value="${L.min??""}" onchange="lg('${s.id}','min',this.value)"></label><label>Douleur /10<select onchange="lg('${s.id}','pain',this.value)"><option value="">–</option>${[...Array(11).keys()].map(n=>`<option ${L.pain===n?"selected":""}>${n}</option>`).join("")}</select></label></div>`:""}</div></div>`};
+ return `<h1>${days>0?`Marathon dans ${days} jours`:days==0?"C’est aujourd’hui":"Marathon terminé"}</h1>
+ <p class="mut">${fd(dd(S.p.race),{weekday:"long",day:"numeric",month:"long",year:"numeric"})} · semaine ${cur} sur ${W}</p>
+ <div class="card">${chV(P,cur)}<p class="mut">Barre large grise : km prévus. Barre étroite : km faits, qui se remplit quand tu coches et notes tes sorties (rouge = semaine en cours). Les creux sont des semaines plus légères voulues, pas des jours de repos.</p></div>
+ ${pn?`<div class="warn"><b>Douleur de 4/10 ou plus cette semaine.</b> Remplace la prochaine course par de la marche ou du repos. Si la douleur dure plus de 3 jours, ou si elle revient sur l’os de la cheville, vois ton kiné ou ton médecin avant de reprendre.</div>`:""}
+ <details class="card"><summary>Règles pour ta cheville et ton pied</summary><ul><li>Douleur de 0 à 3/10 qui part le soir : c’est accepté. À 4 ou plus, ou si elle revient le lendemain matin : pas de course ce jour-là.</li><li>Jamais deux jours de course de suite.</li><li>Le plan monte vite : dors 7 à 8 h et ne saute pas les semaines plus légères.</li><li>Chaussures amortissantes, à changer vers 600–800 km.</li><li>Balle sous la plante du pied et étirement des mollets après chaque sortie.</li></ul><p class="mut">Ce plan ne remplace pas l’avis de ton kiné ou de ton médecin.</p></details>
+ ${todayCard()}${rattrapage()}${medBanner()}${surmBanner()}${raceBanner(d0)}${verset()}${cour()}${rythme()}<div class="nv"><button onclick="U.w=${Math.max(1,w-1)};render()" aria-label="Semaine précédente">‹</button><div><h2 style="margin:0">Semaine ${w}</h2><span class="mut">${fd(d0)} – ${fd(dE)} · ${x.ph} · ${f1(x.km)} km</span></div><button onclick="U.w=${Math.min(W,w+1)};render()" aria-label="Semaine suivante">›</button></div>
+ ${w!=cur?`<p class="mut" style="text-align:center"><a href="#" onclick="U.w=0;render();return false">Revenir à la semaine en cours</a></p>`:""}
+ ${(()=>{const ic={run:"🏃",str:"💪",cross:"🚴",rest:"😴",walk:"🚶",race:"🏁",other:"✏️"},rs=x.s.filter(a=>a.k=="run"||a.k=="race"),dn=rs.filter(a=>S.done[a.id]),mn=x.s.filter(a=>S.done[a.id]).reduce((a,b)=>a+(+(S.log[b.id]||{}).min||0),0),kd=dn.reduce((a,b)=>a+(+(S.log[b.id]||{}).km||0),0);
+  return `<div class="strip">${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map((n,j)=>{const a=x.s.filter((s,q)=>(S.mv[s.id]??q)==j);return `<button class="chip ${a.length&&a.every(s=>S.done[s.id])?"ok":""} ${U.sd&&U.sd.w==x.n&&U.sd.j==j?"sel":""}" onclick="pickDay(${x.n},${j})" aria-label="Détails du ${n}"><b>${n}</b>${a.map(s=>ic[s.k]+(s.km?" "+f1(s.km):"")).join("<br>")||"–"}</button>`}).join("")}</div><div class="card"><b>${dn.length}/${rs.length} sorties faites</b> · ${f1(kd)} km · ${Math.floor(mn/60)} h ${mn%60} min</div>${dayPanel(x)}`})()}
+ ${x.s.map((s,i)=>({s,i:S.mv[s.id]??i})).sort((a,b)=>a.i-b.i).map(o=>sess(o.s,o.i)).join("")}`;
+}
+
+function chW(){const a=S.wt;if(a.length<2)return `<p class="mut">Ajoute une deuxième pesée pour voir la courbe.</p>`;
+ const v=a.map(x=>x.kg),g=+S.p.cible,mn=Math.min(...v,g||1e9)-1,mx=Math.max(...v)+1,X=i=>10+i*300/(a.length-1),Y=k=>10+(mx-k)*100/(mx-mn);
+ return `<svg viewBox="0 0 320 130" role="img" aria-label="Courbe de poids">${g?`<line x1="10" x2="310" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="310" y="${Y(g)-4}" text-anchor="end">Objectif ${f1(g)} kg</text>`:""}<path d="${a.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x.kg).toFixed(1)).join("")}" fill="none" stroke="var(--lake)" stroke-width="2.5"/>${a.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.kg)}" r="3" fill="var(--lake)"/>`).join("")}<text x="10" y="126">${fd(dd(a[0].d))}</text><text x="310" y="126" text-anchor="end">${fd(dd(a[a.length-1].d))}</text></svg>`}
+
+function tgt(){const p=S.p;if(p.kcal)return+p.kcal;const a=+p.age;if(!a||!p.sexe)return 0;return Math.round((10*lw()+6.25*p.taille-5*a+(p.sexe=="h"?5:-161))*1.45/50-9)*50}
+
+function vSuivi(){
+ const w=lw(),td=iso(new Date()),F=S.food[td]||{},P=pl(),tg=tgt();
+ const a=S.wt.filter(x=>(new Date()-dd(x.d))/864e5<=28);let rate=null;
+ if(a.length>1){const sp=(dd(a[a.length-1].d)-dd(a[0].d))/864e5;if(sp>=10)rate=(a[0].kg-a[a.length-1].kg)/(sp/7)}
+ const fk=Object.entries(S.food).filter(([d,v])=>(new Date()-dd(d))/864e5<=7&&v.kcal),avg=fk.length?Math.round(fk.reduce((s,[,v])=>s+v.kcal,0)/fk.length):0;
+ let km=0,n=0;P.forEach(x=>x.s.forEach(s=>{if(S.done[s.id]&&s.k=="run"){km+=+(S.log[s.id]||{}).km||s.km;n++}}));
+ return `<h1>Suivi</h1>
+ <div class="grid" style="margin-top:12px"><div class="tile"><span>Poids actuel</span><b class="num">${f1(w)}</b></div><div class="tile"><span>Perdu</span><b class="num">${f1(S.p.poids0-w)}</b></div><div class="tile"><span>Avant l’objectif</span><b class="num">${f1(Math.max(0,w-S.p.cible))}</b></div></div>
+ <div class="card">${chW()}${rate!==null?`<p class="mut">Rythme sur 4 semaines : ${f1(rate)} kg par semaine. ${rate>1?"C’est trop vite : mange un peu plus pour protéger muscles et articulations.":"Un bon rythme se situe autour de 0,3 à 0,7 kg par semaine."}</p>`:""}
+ <div class="row"><label>Date<input id="wd" type="date" value="${td}"></label><label>Poids (kg)<input id="wk" type="number" step="0.1" inputmode="decimal" value="${w}"></label></div><button class="b1" onclick="addW()">Ajouter la pesée</button>${proj()}</div>
+ ${vMeals(tg,w)}
+ <h2>Entraînement</h2>
+ <div class="grid"><div class="tile"><span>Séances faites</span><b class="num">${n}</b></div><div class="tile"><span>Kilomètres courus</span><b class="num">${f1(km)}</b></div><div class="tile"><span>Semaine</span><b class="num">${curW()}/${nW()}</b></div></div>`;
+}
+
+function vProfil(){
+ const p=S.p,i=(k,l,t,n,x)=>`<label>${l}<input type="${t||"number"}" ${t?"":"inputmode=\"decimal\" step=\"any\""} value="${esc(p[k])}" ${x||""} onchange="sp('${k}',this.value,${n?1:0})"></label>`;
+ return `<h1>Profil</h1><div class="card"><div class="row">${i("poids0","Départ (kg)",0,1)}<label>Actuel (kg)<input type="number" step="0.1" inputmode="decimal" value="${lw()}" onchange="setPA(this.value)"></label>${i("cible","Visé (kg)",0,1)}</div><div class="row" style="margin-top:8px">${i("taille","Taille (cm)",0,1)}${i("age","Âge",0,1)}<label>Sexe<select onchange="sp('sexe',this.value)"><option value="">–</option><option value="h" ${p.sexe=="h"?"selected":""}>Homme</option><option value="f" ${p.sexe=="f"?"selected":""}>Femme</option></select></label></div><div class="row" style="margin-top:8px">${i("kcal","Calories par jour (si tu les connais)",0,1)}${i("race","Date du marathon","date")}</div><div class="row" style="margin-top:8px">${i("inj","Blessures passées (facultatif)","text")}</div>
+ <p class="mut">Choisis un dimanche pour la course : le plan place le marathon en fin de dernière semaine. Le plan se recalcule si tu changes la date.</p></div>
+ <div class="card"><b>Mettre l’appli sur ton téléphone</b><ul><li>iPhone : ouvre cette page dans Safari, touche Partager, puis « Sur l’écran d’accueil ».</li><li>Android : dans Chrome, ouvre le menu, puis « Ajouter à l’écran d’accueil ».</li></ul><p class="mut">Tes données restent dans ce navigateur : pour changer d’appareil, utilise Exporter puis Importer dans Outils.</p></div><div class="card"><b>Comment le plan est construit</b><ul><li>Course en continu, 2 sorties au début puis 3 dès la semaine 3, renfo et marche.</li><li>Choisis Tranquille, Normal ou Rapide. Chaque semaine, l’appli te propose d’alléger ou de pousser selon tes sorties faites et ta douleur. En mode Rapide, la séance qualité revient chaque semaine dès la semaine 9 ; en Tranquille, elle disparaît.</li><li>Une semaine plus légère toutes les 4 semaines.</li><li>Pic à 32 km trois semaines avant la course, puis affûtage.</li></ul></div>`;
+}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let MT="",IMG=null,PV=null,BUSY=false,MSG="";
+function vMeals(tg,w){
+ const td=iso(new Date()),M=S.meals[td]||[],T=k=>M.reduce((a,m)=>a+(m[k]||0),0),eau=(S.food[td]||{}).eau??"",ptg=Math.round(1.6*(S.p.cible||w));
+ const ds=Object.keys(S.meals).filter(d=>(new Date()-dd(d))/864e5<=7&&S.meals[d].length),avg=ds.length?Math.round(ds.reduce((a,d)=>a+S.meals[d].reduce((b,m)=>b+m.kcal,0),0)/ds.length):0;
+ const pv=k=>PV?PV.items.reduce((a,i)=>a+i[k],0):0,A=S.adv;
+ return `<h2>Repas du jour</h2><div class="card"><div class="grid"><div class="tile"><span>Calories${tg?" / "+tg:""}</span><b class="num">${T("kcal")}</b></div><div class="tile"><span>Protéines / ${ptg} g</span><b class="num">${T("prot")}</b></div><div class="tile"><span>Glucides · lipides</span><b class="num">${T("gl")} · ${T("lip")}</b></div></div>
+ ${tg?"":`<p class="mut">Renseigne ton âge et ton sexe dans Profil pour avoir une cible de calories.</p>`}${burnLine(tg,T("kcal"))}
+ ${M.map((m,i)=>`<div class="it"><span>${m.ph?"📷 ":""}${esc(m.txt)}</span><b>${m.kcal}</b><button onclick="delM(${i})" aria-label="Supprimer ce repas">×</button></div>`).join("")}
+ ${avg?`<p class="mut">Moyenne sur 7 jours : ${avg} kcal par jour.</p>`:""}</div>
+ <div class="card"><b>Dis-moi ce que tu as mangé</b>
+ <div id="chat" style="max-height:320px;overflow-y:auto;margin:8px 0">${(S.chat||[]).map(m=>`<div style="display:flex;justify-content:${m.r=="u"?"flex-end":"flex-start"};margin:5px 0"><div style="max-width:86%;padding:8px 11px;border-radius:14px;border:1px solid var(--line);background:${m.r=="u"?"color-mix(in srgb,var(--lake) 18%,var(--card))":"var(--bg)"};color:var(--ink)">${esc(m.t)}</div></div>`).join("")||`<p class="mut">Écris par exemple : « ce midi, 2 œufs, du pain complet et une banane », ou envoie une photo de l’assiette. Je te pose une question si une quantité manque.</p>`}${BUSY?`<p class="mut">Je réfléchis…</p>`:""}</div>
+ ${PV?`<div style="border-top:1px solid var(--line);padding-top:8px">${PV.items.map(i=>`<div class="it"><span>${esc(i.nom)} <small>${esc(i.qte)}</small></span><b>${i.kcal} kcal</b></div>`).join("")}<p class="mut">Total : ${pv("kcal")} kcal · protéines ${pv("prot")} g · glucides ${pv("gl")} g · lipides ${pv("lip")} g. ${esc(PV.note||"")}</p><button class="b1" style="margin-top:0" onclick="addM()">Ajouter au journal</button><p class="mut">Pour corriger, écris-le ici (« le riz pesait 200 g »).</p></div>`:""}
+ ${MSG?`<p class="mut">${esc(MSG)}</p>`:""}
+ <div class="row" style="margin-top:8px;align-items:center"><button class="b2" style="flex:none;padding:10px 12px" onclick="document.getElementById('mi').click()" aria-label="Ajouter une photo">${IMG?"📷 ✓":"📷"}</button><input id="mi" type="file" accept="image/*" hidden onchange="pick(this)"><input id="mt" value="${esc(MT)}" oninput="MT=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();send()}" placeholder="Ce que j’ai mangé…" aria-label="Message"><button class="b1" style="margin:0;flex:none;width:auto" onclick="send()" ${BUSY?"disabled":""}>Envoyer</button></div></div>
+ <div class="card"><label>Eau aujourd’hui (L)<input type="number" step="0.1" inputmode="decimal" value="${eau}" onchange="setEau(this.value)"></label></div>
+ <h2>Bilan et adaptation</h2><div class="card">${A?`<p style="margin-top:0">${esc(A.txt)}</p><p class="mut">Bilan du ${fd(dd(A.t))}.</p>${A.aj=="alleger"?`<button class="b2" style="width:100%" onclick="adj(.9)">Alléger le plan de 10 %</button>`:A.aj=="augmenter"?`<button class="b2" style="width:100%" onclick="adj(1.05)">Augmenter le plan de 5 %</button>`:""}`:`<p class="mut" style="margin-top:0">Claude analyse tes repas, ton poids et tes douleurs, puis te conseille et peut ajuster le plan.</p>`}${S.vf!=1?`<p class="mut">Volume du plan : ${Math.round(S.vf*100)} % <a href="#" onclick="S.vf=1;save();render();return false">Remettre à 100 %</a></p>`:""}<button class="b1" onclick="bilan()" ${BUSY?"disabled":""}>Faire le bilan de ma semaine</button></div>`;
+}
+const shrink=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1024/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),"image/jpeg",.8)};i.onerror=ko;i.src=u});
+const pick=async el=>{const f=el.files[0];if(!f)return;try{IMG=await shrink(f);MSG=""}catch(e){MSG="Photo illisible, essaie-en une autre."}render()};
+const fail=e=>{BUSY=false;MSG=e&&e.code=="not_granted"?"Autorise l’analyse pour continuer.":e&&e.code=="rate_limited"?"Trop de demandes, réessaie dans une minute.":e&&e.code=="none"?"L’analyse n’est pas disponible ici.":"L’analyse a échoué, réessaie.";render()};
+async function analyse(re){
+ if(BUSY)return;const c=re&&$("#mc")?$("#mc").value:"";
+ if(!MT.trim()&&!IMG&&!PV){MSG="Ajoute une photo ou décris ton repas.";return render()}
+ BUSY=true;MSG="Analyse en cours…";render();
+ try{const sm=window.claude&&await claude.use("sample");if(!sm)throw{code:"none"};if(IMG&&!(await sm.limits()).images)throw{code:"none"};
+  const hab=S.mem.slice(-30).map(m=>`${m.nom} (${m.qte}) : ${m.kcal} kcal, ${m.prot} g de protéines`).join(" ; ");
+  const p=`Tu es diététicien du sport. Estime les calories et les macros de ce repas pour un coureur de ${f1(S.p.taille/100)} m et ${f1(lw())} kg${who()} qui prépare un marathon et veut perdre du poids. ${MT?"Description : "+MT+". ":""}${IMG?"Une photo de l’assiette est jointe. ":""}${re&&PV?"Estimation précédente : "+JSON.stringify(PV)+". Correction de l’utilisateur : "+c+". ":""}Aliments habituels déjà validés par l’utilisateur, à réutiliser s’ils correspondent : ${hab||"aucun"}. Découpe en aliments, donne des quantités réalistes (grammes ou portions) et n’oublie pas huiles, sauces et boissons. Réponds uniquement en JSON : {"items":[{"nom":"","qte":"","kcal":0,"prot":0,"gl":0,"lip":0}],"note":"niveau d’incertitude en une phrase et ce qui l’améliorerait"}`;
+  const r=await sm.json(p,IMG?{images:[IMG]}:{});
+  if(!r||!Array.isArray(r.items)||!r.items.length)throw{};
+  PV={items:r.items.map(i=>({nom:String(i.nom),qte:String(i.qte||""),kcal:Math.round(+i.kcal||0),prot:Math.round(+i.prot||0),gl:Math.round(+i.gl||0),lip:Math.round(+i.lip||0)})),note:String(r.note||"")};
+  BUSY=false;MSG="";render()}catch(e){fail(e)}
+}
+const chatEnd=()=>{const e=$("#chat");if(e)e.scrollTop=e.scrollHeight};
+async function send(){
+ if(BUSY)return;const t=MT.trim();if(!t&&!IMG){MSG="Écris ce que tu as mangé ou envoie une photo.";return render()}
+ const td=iso(new Date());if(S.chatD!=td){S.chat=[];S.chatD=td;PV=null}
+ S.chat=(S.chat||[]).concat({r:"u",t:(IMG?"📷 ":"")+(t||"Photo de mon repas")}).slice(-20);const im=IMG;MT="";IMG=null;MSG="";BUSY=true;save();render();chatEnd();
+ try{const sm=window.claude&&await claude.use("sample");if(!sm)throw{code:"none"};if(im&&!(await sm.limits()).images)throw{code:"none"};
+  const hab=S.mem.slice(-30).map(m=>`${m.nom} (${m.qte}) : ${m.kcal} kcal, ${m.prot} g de protéines`).join(" ; "),dej=(S.meals[td]||[]).reduce((a,m)=>a+m.kcal,0);
+  const conv=S.chat.slice(-10).map(m=>(m.r=="u"?"Utilisateur : ":"Toi : ")+m.t).join("\n");
+  const p=`Tu es un diététicien du sport qui discute avec un coureur de ${f1(S.p.taille/100)} m, ${f1(lw())} kg${who()}, qui prépare un marathon et veut perdre du poids. Cible : ${tgt()||"inconnue"} kcal par jour. Déjà enregistré aujourd’hui : ${dej} kcal. Il te raconte ce qu’il a mangé${im?" (photo jointe au dernier message)":""}. Si une information change beaucoup le résultat (quantité, huile, sauce, boisson), pose UNE question courte au lieu d’estimer à l’aveugle. Sinon estime, avec des quantités réalistes, sans oublier huiles, sauces et boissons. Réponds en français simple, 1 à 3 phrases. Aliments habituels déjà validés, à réutiliser s’ils correspondent : ${hab||"aucun"}. Estimation en cours : ${PV?JSON.stringify(PV):"aucune"} ; si l’utilisateur la corrige, renvoie la liste complète corrigée. JSON uniquement : {"reponse":"","items":[{"nom":"","qte":"","kcal":0,"prot":0,"gl":0,"lip":0}],"note":"incertitude en une phrase"}. "items" reste vide tant que tu poses une question.\n\nConversation :\n${conv}\n\nRéponds au dernier message de l’utilisateur.`;
+  const r=await sm.json(p,im?{images:[im],cache:false}:{cache:false});
+  if(!r||!r.reponse)throw{};
+  S.chat=S.chat.concat({r:"a",t:String(r.reponse)}).slice(-20);
+  if(Array.isArray(r.items)&&r.items.length)PV={items:r.items.map(i=>({nom:String(i.nom),qte:String(i.qte||""),kcal:Math.round(+i.kcal||0),prot:Math.round(+i.prot||0),gl:Math.round(+i.gl||0),lip:Math.round(+i.lip||0)})),note:String(r.note||""),ph:!!im||!!(PV&&PV.ph)};
+  BUSY=false;save();render();chatEnd();const e=$("#mt");if(e)e.focus()}catch(e){fail(e);chatEnd()}
+}
+function addM(){if(!PV)return;const td=iso(new Date()),s=k=>PV.items.reduce((a,i)=>a+i[k],0);(S.meals[td]=S.meals[td]||[]).push({txt:PV.items.map(i=>i.nom).join(", ").slice(0,80),kcal:s("kcal"),prot:s("prot"),gl:s("gl"),lip:s("lip"),ph:!!PV.ph});PV.items.forEach(i=>{S.mem=S.mem.filter(m=>m.nom!=i.nom);S.mem.push(i)});S.mem=S.mem.slice(-60);S.chat=(S.chat||[]).concat({r:"a",t:"C’est ajouté à ton journal. Raconte-moi le prochain repas quand tu veux."}).slice(-20);PV=null;MSG="";save();render();chatEnd()}
+const delM=i=>{S.meals[iso(new Date())].splice(i,1);save();render()};
+const setEau=v=>{const td=iso(new Date());(S.food[td]=S.food[td]||{}).eau=+v;save()};
+const adj=f=>{S.vf=Math.min(1.1,Math.max(.7,Math.round(S.vf*f*100)/100));if(S.adv)S.adv.aj="garder";save();render()};
+async function bilan(){
+ if(BUSY)return;BUSY=true;MSG="";render();
+ try{const sm=window.claude&&await claude.use("sample");if(!sm)throw{code:"none"};
+  const tot=(d,k)=>(S.meals[d]||[]).reduce((a,m)=>a+(m[k]||0),0);
+  const data={poids:S.wt.slice(-8),poidsVise:S.p.cible,caloriesCible:tgt(),jours:[...Array(7).keys()].map(i=>{const x=new Date();x.setDate(x.getDate()-i);const d=iso(x);return{d,kcal:tot(d,"kcal"),prot:tot(d,"prot"),eau:(S.food[d]||{}).eau,sommeil:(S.sleep||{})[d],pas:(S.steps||{})[d]}}),seances:Object.entries(S.log).filter(([,l])=>l.t&&(new Date()-dd(l.t))/864e5<=14).map(([id,l])=>({id,...l})),semaine:curW(),sur:nW(),volumePlan:S.vf,sante:S.h.slice(-6),energie:dl(7).map(d=>(S.mood||{})[d]),serie:serie().cur};
+  const r=await sm.json(`Tu es coach de course à pied et diététicien du sport. Suivi d’un coureur de ${f1(S.p.taille/100)} m, parti de ${f1(S.p.poids0)} kg${who()}, qui prépare un marathon : ${JSON.stringify(data)}. Analyse en français simple, en 4 à 6 phrases : nutrition (calories, protéines), poids, douleur, régularité, puis 3 actions concrètes pour optimiser la semaine suivante (sommeil, protéines, charge d’entraînement), en reliant l’alimentation aux mesures de tension, cholestérol ou glycémie si elles sont fournies. Pour "ajust" réponds "alleger" si douleur de 4/10 ou plus répétée, perte de poids trop rapide ou grosse fatigue, "augmenter" si tout va bien depuis plusieurs semaines, sinon "garder". Si les données sont trop maigres, dis-le et demande de les remplir. Réponds uniquement en JSON : {"texte":"","ajust":"garder"}`);
+  if(!r||!r.texte)throw{};S.adv={t:iso(new Date()),txt:String(r.texte),aj:r.ajust};save();BUSY=false;render()}catch(e){fail(e)}
+}
+const pc=m=>{let a=Math.floor(m),b=Math.round((m-a)*60);if(b==60){a++;b=0}return a+"’"+String(b).padStart(2,"0")};
+const mvD=(id,v)=>{S.mv[id]=+v;save();render()};
+function proj(){
+ const cur=curW(),wl=Math.max(0,(dd(S.p.race)-new Date())/6048e5);let pn=0,dn=0;
+ pl().slice(0,cur-1).forEach(x=>x.s.forEach(s=>{if(s.k=="run"){pn++;if(S.done[s.id])dn++}}));
+ const a=S.wt.filter(x=>(new Date()-dd(x.d))/864e5<=28);let r=.4;
+ if(a.length>1){const sp=(dd(a[a.length-1].d)-dd(a[0].d))/864e5;if(sp>=10)r=Math.min(1,Math.max(0,(a[0].kg-a[a.length-1].kg)/(sp/7)))}
+ const f=Math.max(lw()-r*wl,60);
+ return `<p class="mut">${pn?`Régularité : ${Math.round(100*dn/pn)} % des sorties faites. `:""}Si tu gardes ${f1(r)} kg par semaine, tu pèseras environ ${f1(f)} kg le jour de la course${f<S.p.cible?", donc tu atteins ton objectif avant":""}.</p>`}
+function mod(tab,html){
+ const h1=(html.match(/<h1>.*?<\/h1>/)||[""])[0],m={},L=S.lay[tab]=S.lay[tab]||{o:[],h:[]};
+ html.replace(h1,"").split(/(?=<h2)/).forEach((p,i)=>{const t=i?(p.match(/^<h2[^>]*>(.*?)<\/h2>/)||[0,"Autre"])[1]:(tab=="suivi"?"Poids":"Résumé");m[t]=p});
+ const o=L.o.filter(k=>m[k]).concat(Object.keys(m).filter(k=>!L.o.includes(k)));L.o=o;
+ const bar=(k,h)=>`<div class="ed"><b>${k}</b><button onclick="mv('${tab}','${k}',-1)" aria-label="Monter">▲</button><button onclick="mv('${tab}','${k}',1)" aria-label="Descendre">▼</button><button onclick="hd('${tab}','${k}')">${h?"Afficher":"Masquer"}</button></div>`;
+ return h1+`<button class="b2" style="width:100%;margin:8px 0" onclick="U.ed=!U.ed;render()">${U.ed?"Terminer":"Organiser cette page"}</button>`+o.map(k=>{const h=L.h.includes(k);return U.ed?bar(k,h)+(h?"":m[k]):h?"":m[k]}).join("")}
+const mv=(tab,k,d)=>{const o=S.lay[tab].o,i=o.indexOf(k),j=i+d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];save();render()};
+const hd=(tab,k)=>{const h=S.lay[tab].h,i=h.indexOf(k);i<0?h.push(k):h.splice(i,1);save();render()};
+const HM=[["sys","Tension haute (systolique)","mmHg","Repère : sous 130"],["dia","Tension basse (diastolique)","mmHg","Repère : sous 85"],["fc","Pouls au repos","bpm","Il baisse quand ton cardio progresse"],["gly","Glycémie à jeun","g/L","Repère : 0,7 à 1,0"],["ldl","LDL (mauvais cholestérol)","g/L","Repère : souvent sous 1,3, selon ton risque"],["hdl","HDL (bon cholestérol)","g/L","Plus haut, c’est mieux (au-dessus de 0,4)"],["tg","Triglycérides","g/L","Repère : sous 1,5"],["mg","Masse grasse","%","Donnée de ta balance"],["mm","Masse musculaire","kg","Donnée de ta balance"],["tt","Tour de taille","cm","Repère : sous 94 (homme) ou 80 (femme)"]];
+const ser=k=>S.h.filter(e=>e[k]!=null).map(e=>({d:e.d,v:+e[k]}));
+const spark=a=>{if(a.length<2)return"";const v=a.map(x=>x.v),mn=Math.min(...v),r=(Math.max(...v)-mn)||1;return `<svg viewBox="0 0 120 30"><path d="${a.map((x,i)=>(i?"L":"M")+(i*116/(a.length-1)+2).toFixed(1)+" "+(28-(x.v-mn)*26/r).toFixed(1)).join("")}" fill="none" stroke="var(--lake)" stroke-width="2"/></svg>`};
+function vSante(){
+ const w=lw(),hm=S.p.taille/100,imc=w/(hm*hm),ct=imc<25?"normal":imc<30?"surpoids":imc<35?"obésité classe 1":imc<40?"obésité classe 2":"obésité classe 3";
+ const g=ser("mg"),mg=g.length?g[g.length-1].v:0,fat=mg?w*mg/100:0,sy=ser("sys"),di=ser("dia"),hi=(sy.length&&sy[sy.length-1].v>=140)||(di.length&&di[di.length-1].v>=90);
+ const card=([k,l,u,r])=>{const a=ser(k),z=a.length?a[a.length-1]:null,p=a.length>1?a[a.length-2]:null;return `<div class="card"><div class="it" style="border:0"><span><b>${l}</b><br><small>${r}</small></span><b>${z?f1(z.v)+" "+u:"–"}</b></div>${p?`<p class="mut" style="margin:0">${z.v-p.v>0?"+":""}${f1(z.v-p.v)} depuis le ${fd(dd(p.d))}</p>`:""}${spark(a)}</div>`};
+ return `<h1>Santé</h1><div class="grid" style="margin-top:12px"><div class="tile"><span>IMC · ${ct}</span><b class="num">${f1(imc)}</b></div><div class="tile"><span>Masse grasse (kg)</span><b class="num">${fat?f1(fat):"–"}</b></div><div class="tile"><span>Masse maigre (kg)</span><b class="num">${fat?f1(w-fat):"–"}</b></div></div>
+ ${hi?`<div class="warn">Ta dernière tension est élevée (140/90 ou plus). Parles-en à ton médecin avant d’augmenter l’intensité.</div>`:""}
+ <p class="mut">Repères généraux, pas un diagnostic : ton médecin interprète tes chiffres. L’appli ne mesure pas tes artères : elle suit ta tension, ton pouls et tes analyses de sang, que tu notes ici. Le bilan de la semaine les relie à ton alimentation.</p>
+ <h2>Évolution</h2>${HM.map(card).join("")}
+ <h2>Ajouter des mesures</h2><div class="card"><label>Date<input id="hd" type="date" value="${iso(new Date())}"></label><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px">${HM.map(([k,l,u])=>`<label>${l.split(" (")[0]} (${u})<input id="h_${k}" type="number" step="any" inputmode="decimal"></label>`).join("")}</div><p class="mut">Remplis seulement ce que tu as mesuré.</p><button class="b1" onclick="addH()">Enregistrer</button></div>`;
+}
+const addH=()=>{const d=$("#hd").value,e={d};let n=0;HM.forEach(([k])=>{const v=parseFloat(String($("#h_"+k).value).replace(",","."));if(v){e[k]=v;n++}});if(!d||!n)return;const i=S.h.findIndex(x=>x.d==d);if(i>=0)S.h[i]={...S.h[i],...e};else S.h.push(e);S.h.sort((a,b)=>a.d<b.d?-1:1);save();render()};
+const setV=v=>{S.vf=v;save();render()};
+function rythme(){
+ const cur=curW(),x=pl()[Math.max(0,cur-2)],rs=x.s.filter(a=>a.k=="run"),ps=Math.max(0,...rs.map(a=>+(S.log[a.id]||{}).pain||0)),ad=rs.length?rs.filter(a=>S.done[a.id]).length/rs.length:0;
+ const st=cur<2?null:(ps>=4||ad<.6)?["🔴","La semaine dernière était difficile (sorties manquées ou douleur). Ralentis, garde une allure très facile.",.9]:(ps>=3||ad<.85)?["🟠","Semaine correcte : garde le plan tel quel.",1]:["🟢","La semaine dernière était solide et sans douleur : tu peux pousser un peu.",1.05];
+ const b=(l,v)=>`<button class="b2" style="${Math.abs(S.vf-v)<.06?"border-color:var(--lake);color:var(--lake)":""}" onclick="setV(${v})">${l}</button>`;
+ return `<div class="card"><b>Ton rythme : ${Math.round(S.vf*100)} %</b>${cur<2?`<p class="mut">Première semaine : démarre tranquille, l’appli ajustera ensuite selon tes sorties.</p>`:""}${st?`<p class="mut">${st[0]} ${st[1]}</p>${st[2]!=1?`<button class="b2" style="width:100%;margin-bottom:8px" onclick="adj(${st[2]})">${st[2]>1?"Pousser de 5 %":"Alléger de 10 %"}</button>`:""}`:""}<div class="row">${b("Tranquille",.85)}${b("Normal",1)}${b("Rapide",1.1)}</div></div>`}
+function exoH(w){const s=w<=8?2:3,u=w>=9;
+ const E=[["Montées sur pointes",`${s}×${u?12:15}${u?" sur une jambe":""}`,"Monte en 2 s, descends en 2 s, une main contre un mur. Garde le talon bien droit."],["Orteils sur serviette (pied)",`${s}×12`,"Serviette roulée sous les orteils, monte sur la pointe en 3 s, pause 2 s, descends en 3 s. Travaille la voûte du pied."],["Équilibre sur un pied",`${s}×30 s par jambe`,"Genou légèrement fléchi. Quand c’est facile, fais-le sur un coussin."],["Pont fessier",`${s}×15`,"Dos au sol, pieds à plat, monte le bassin et serre les fessiers 2 s en haut."],["Squat sur chaise",`${s}×12`,"Assieds-toi puis relève-toi sans les mains, genoux dans l’axe des pieds."],["Coquille (hanche)",`${s}×15 par côté`,"Allongé sur le côté, genoux pliés, ouvre le genou du haut sans bouger le bassin."],["Gainage planche",`${s}×${w<=8?30:45} s`,"Coudes sous les épaules, corps aligné, ventre serré, respire normalement."]];
+ return `<details><summary>Voir les exercices (${E.length})</summary>${E.map(e=>`<div class="it"><span><b>${e[0]}</b> · ${e[1]}<br><small>${e[2]}</small></span></div>`).join("")}<p class="mut">Repos de 60 s entre les séries. Échauffe-toi 5 min (marche, cercles de cheville). Arrête-toi si la douleur dépasse 3/10.</p></details>`}
+function vPas(){
+ const st=S.steps||{},ob=+S.p.pasObj||8000,td=iso(new Date()),D=[...Array(7).keys()].map(i=>{const x=new Date();x.setDate(x.getDate()-6+i);return iso(x)}),mx=Math.max(ob,...D.map(d=>st[d]||0)),av=Math.round(D.reduce((a,d)=>a+(st[d]||0),0)/7),bw=300/7,yo=66-60*ob/mx;
+ return `<h2>Pas par jour</h2><div class="card"><svg viewBox="0 0 320 90" role="img" aria-label="Pas des 7 derniers jours">${D.map((d,i)=>{const h=60*(st[d]||0)/mx;return `<rect class="b ${(st[d]||0)>=ob?"p":d==td?"c":""}" x="${10+i*bw+4}" y="${66-h}" width="${bw-8}" height="${h}" rx="3"/><text x="${10+i*bw+bw/2}" y="82" text-anchor="middle">${fd(dd(d),{weekday:"narrow"})}</text>`}).join("")}<line x1="10" x2="310" y1="${yo}" y2="${yo}" stroke="var(--ok)" stroke-dasharray="4 4"/></svg><p class="mut">Moyenne sur 7 jours : ${av.toLocaleString("fr-FR")} pas. Une barre bleue = objectif atteint.</p><div class="row"><label>Aujourd’hui<input type="number" inputmode="numeric" value="${st[td]||""}" onchange="setP(this.value)"></label><label>Objectif<input type="number" inputmode="numeric" value="${ob}" onchange="sp('pasObj',this.value,1)"></label></div>
+ <details><summary>Importer depuis l’app Santé</summary><p class="mut">Une page web ne peut pas lire l’app Santé ni l’Apple Watch. Copie tes pas depuis l’app Santé, un jour par ligne (exemple : 2026-12-14 8500), puis colle-les ici.</p><textarea id="pp" rows="4" placeholder="2026-12-14 8500"></textarea><button class="b1" onclick="impP()">Importer les pas</button></details></div>`}
+const setP=v=>{S.steps=S.steps||{};S.steps[iso(new Date())]=+v;save();render()};
+const impP=()=>{S.steps=S.steps||{};String($("#pp").value).replace(/(\d{4}-\d{2}-\d{2})\D+?(\d{3,6})/g,(_,d,v)=>{S.steps[d]=+v});save();render()};
+let T={on:false,d:0,t0:0,last:null,w:null,iv:null,err:""},PH=null,FB="";
+function cour(){
+ return `<div class="card"><b>Courir maintenant</b>${T.on?`<div class="grid" style="margin:8px 0"><div class="tile"><span>Distance (km)</span><b class="num" id="cd">${f1(T.d/1000)}</b></div><div class="tile"><span>Temps</span><b class="num" id="ct">0:00</b></div><div class="tile"><span>Allure /km</span><b class="num" id="cp">–</b></div></div><button class="b1" style="margin-top:0" onclick="stopR()">Terminer et enregistrer</button>`:`<p class="mut">Lance le GPS : distance, temps et allure s’enregistrent dans la séance du jour. Garde l’écran allumé et la page ouverte.</p><button class="b1" style="margin-top:0" onclick="startR()">Démarrer la course</button>`}${T.err?`<p class="mut">${esc(T.err)}</p>`:""}<div class="row" style="margin-top:12px"><label>Poids du jour (kg)<input id="qw" type="number" step="0.1" inputmode="decimal" value="${lw()}"></label><button class="b2" style="align-self:end;flex:none" onclick="qW()">Noter</button></div></div>`}
+const qW=()=>{const k=parseFloat(String($("#qw").value).replace(",",".")),d=iso(new Date());if(!k)return;S.wt=S.wt.filter(x=>x.d!=d).concat({d,kg:k}).sort((a,b)=>a.d<b.d?-1:1);save();render()};
+const hav=(a,b)=>{const r=x=>x*Math.PI/180,q=Math.sin(r(b.latitude-a.latitude)/2)**2+Math.cos(r(a.latitude))*Math.cos(r(b.latitude))*Math.sin(r(b.longitude-a.longitude)/2)**2;return 12742e3*Math.asin(Math.sqrt(q))};
+function tick(){const e=document.getElementById("cd");if(!e)return;const s=(Date.now()-T.t0)/1000,k=T.d/1000;e.textContent=f1(k);document.getElementById("ct").textContent=Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");document.getElementById("cp").textContent=k>.05?pc(s/60/k):"–"}
+function startR(){
+ if(!navigator.geolocation){T.err="GPS indisponible sur cet appareil.";return render()}
+ T={on:true,d:0,t0:Date.now(),last:null,w:null,iv:null,err:""};
+ try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
+ T.w=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(c.accuracy>30)return;if(T.last){const x=hav(T.last,c);if(x>=100)return;if(x>1)T.d+=x}T.last={latitude:c.latitude,longitude:c.longitude};tick()},()=>{T.err="Localisation refusée ou bloquée dans cette page. Note tes km à la main dans la séance.";stopR(1)},{enableHighAccuracy:true,maximumAge:2000});
+ T.iv=setInterval(tick,1000);render()}
+function stopR(er){
+ navigator.geolocation.clearWatch(T.w);clearInterval(T.iv);const km=T.d/1000,mn=Math.round((Date.now()-T.t0)/6e4);T.on=false;
+ if(!er&&km>=.1){const x=pl()[curW()-1],j=(new Date().getDay()+6)%7,s=x.s.find((s,i)=>(S.mv[s.id]??i)==j&&(s.k=="run"||s.k=="race"))||x.s.find(s=>s.k=="run"&&!S.done[s.id]);
+  if(s){S.done[s.id]=true;const l=S.log[s.id]=S.log[s.id]||{};l.km=Math.round(km*10)/10;l.min=mn;l.t=iso(new Date());save()}
+  T.err=s?`Course enregistrée : ${f1(km)} km en ${mn} min.`:"Course terminée, mais aucune séance de course trouvée cette semaine."}
+ render()}
+function vFoto(){const a=S.ph||[];
+ return `<h2>Photos d’évolution</h2><div class="card"><p class="mut" style="margin-top:0">Une photo toutes les 2 semaines, de face, même lumière, même pose. Ne partage pas le lien de cette page : tes photos y sont stockées.</p>${a.length?`<div class="row" style="overflow-x:auto">${a.slice(-4).map(p=>`<figure style="margin:0;flex:none;width:96px"><img src="${p.url}" alt="Photo du ${fd(dd(p.d))}" style="width:96px;height:128px;object-fit:cover;border-radius:8px"><figcaption class="mut">${fd(dd(p.d))}${p.kg?" · "+f1(p.kg)+" kg":""}</figcaption></figure>`).join("")}</div>`:""}
+ <div class="row" style="margin-top:8px"><button class="b2" onclick="document.getElementById('pi').click()">📷 Ajouter une photo</button><input id="pi" type="file" accept="image/*" hidden onchange="addPh(this)"><button class="b1" style="margin:0;flex:1" onclick="anaPh()" ${BUSY||a.length<2?"disabled":""}>Analyser mon évolution</button></div>${FB?`<p>${esc(FB)}</p>`:""}${a.length<2?`<p class="mut">Il faut au moins 2 photos pour comparer.</p>`:""}</div>`}
+async function addPh(el){const f=el.files[0];if(!f)return;FB="Envoi de la photo…";render();
+ try{const as=window.claude&&await claude.use("assets");if(!as)throw{};const r=await as.upload(await shrink(f));(S.ph=S.ph||[]).push({d:iso(new Date()),id:r.id,url:r.url,kg:lw()});save();FB=""}catch(e){FB="Impossible d’enregistrer la photo ici : seul le propriétaire de la page peut en ajouter."}render()}
+async function anaPh(){
+ if(BUSY)return;BUSY=true;FB="Analyse en cours…";render();
+ try{const sm=window.claude&&await claude.use("sample");if(!sm||!(await sm.limits()).images)throw{code:"none"};
+  const a=S.ph,p0=a[0],p1=a[a.length-1],bl=await Promise.all([p0,p1].map(p=>fetch(p.url).then(r=>r.blob())));
+  const r=await sm.json(`Tu es coach sportif bienveillant et honnête. Deux photos du même coureur : la première date du ${p0.d} (${f1(p0.kg)} kg), la seconde du ${p1.d} (${f1(p1.kg)} kg). Il prépare un marathon, semaine ${curW()} sur ${nW()}, plan à ${Math.round(S.vf*100)} %. Donne ton avis en français simple, en 4 à 6 phrases : ce qui change visiblement (silhouette, posture, tonus), ce qui est encourageant, un point à travailler. Pas de diagnostic, pas de pourcentage de masse grasse précis, ne juge pas le corps. Pour "ajust" réponds "alleger", "garder" ou "augmenter". JSON uniquement : {"texte":"","ajust":"garder"}`,{images:bl});
+  if(!r||!r.texte)throw{};S.adv={t:iso(new Date()),txt:String(r.texte),aj:r.ajust};FB=String(r.texte);save()}catch(e){FB=e&&e.code=="not_granted"?"Autorise l’analyse pour continuer.":"L’analyse a échoué, réessaie."}
+ BUSY=false;render()}
+const VS=[["Je puis tout par celui qui me fortifie.","Philippiens 4:13"],["Ceux qui se confient en l’Éternel renouvellent leur force. Ils courent, et ne se lassent point, ils marchent, et ne se fatiguent point.","Ésaïe 40:31"],["Courons avec persévérance dans la carrière qui nous est ouverte.","Hébreux 12:1"],["J’ai combattu le bon combat, j’ai achevé la course, j’ai gardé la foi.","2 Timothée 4:7"],["Ne nous lassons pas de faire le bien ; car nous moissonnerons au temps convenable, si nous ne nous relâchons pas.","Galates 6:9"],["Ne crains rien, car je suis avec toi ; je te fortifie, je viens à ton secours, je te soutiens de ma droite triomphante.","Ésaïe 41:10"],["L’Éternel est ma force et mon bouclier.","Psaume 28:7"],["Ne savez-vous pas que, dans les courses du stade, tous courent, mais qu’un seul remporte le prix ? Courez de manière à le remporter.","1 Corinthiens 9:24"],["Fortifie-toi et prends courage ! Ne t’effraie point, car l’Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.","Josué 1:9"]];
+function verset(){const n=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5),v=VS[(n+(U.vo||0))%VS.length];return `<div class="card" style="border-left:4px solid var(--lake)"><p style="margin:0;font-size:17px">« ${v[0]} »</p><p class="mut" style="margin:6px 0 0">${v[1]} · Louis Segond 1910 · <a href="#" onclick="U.vo=(U.vo||0)+1;render();return false">Un autre verset</a></p></div>`}
+const tgM=k=>{S.ms=S.ms||{};S.ms[k]=!S.ms[k];save();render()};
+function vEvo(){
+ const P=pl(),H=[];let mk=0,tk=0;
+ P.forEach(x=>x.s.forEach((s,i)=>{if(!S.done[s.id])return;const L=S.log[s.id]||{},d=mon(dd(S.p.start));d.setDate(d.getDate()+7*(x.n-1)+(S.mv[s.id]??i));const k=+L.km||(s.k=="run"?s.km:0);if(s.k=="run"||s.k=="race"){tk+=k;mk=Math.max(mk,k)}H.push({d,s,L,k})}));
+ H.sort((a,b)=>b.d-a.d);
+ const lost=S.p.poids0-lw(),ms=S.ms||{},rn=x=>x.s.filter(a=>a.k=="run"),
+ M=[["5 km en continu",mk>=5],["10 km en continu",mk>=10],["15 km",mk>=15],["Semi-marathon (21,1 km)",mk>=21.1],["30 km",mk>=30],["Marathon",mk>=42],["Perdre 5 kg",lost>=5],["Perdre 10 kg",lost>=10],["Perdre 15 kg",lost>=15],["100 km courus au total",tk>=100],["250 km courus au total",tk>=250],["500 km courus au total",tk>=500],["Une semaine complète sans rien manquer",P.some(x=>x.n<=curW()&&rn(x).length&&rn(x).every(a=>S.done[a.id]))],["Un mois sans douleur",0],["Ma première course officielle",0]],
+ n=M.filter(m=>m[1]||ms[m[0]]).length;
+ return `<h2>Mon évolution</h2><div class="card"><b>${n} sur ${M.length} jalons</b>${M.map(([k,a])=>{const ok=a||ms[k];return `<div class="it"><button data-k="${esc(k)}" onclick="tgM(this.dataset.k)" aria-label="Cocher : ${esc(k)}" style="width:32px;height:32px;border-radius:50%;flex:none;border:2px solid ${ok?"var(--ok)":"var(--lake)"};background:${ok?"var(--ok)":"none"};color:#fff;font-size:16px">${ok?"✓":""}</button><span>${esc(k)}</span></div>`}).join("")}<p class="mut">Les jalons de distance, de poids et de kilomètres se cochent tout seuls. Les autres, tu les coches à la main.</p></div>
+ <h2>Historique des séances</h2><div class="card">${H.length?`<p class="mut" style="margin-top:0">${H.length} séances faites · ${f1(tk)} km courus</p><div style="max-height:340px;overflow-y:auto">${H.map(h=>`<div class="it"><span><b>${fd(h.d)}</b> · ${esc(h.s.ti)}<br><small>${[h.k?f1(h.k)+" km":"",h.L.min?h.L.min+" min":"",h.k&&h.L.min?pc(h.L.min/h.k)+" /km":"",h.L.pain!==undefined&&h.L.pain!==""?"douleur "+h.L.pain+"/10":""].filter(Boolean).join(" · ")}</small></span></div>`).join("")}</div>`:`<p class="mut" style="margin:0">Coche une séance dans le Plan : elle apparaîtra ici.</p>`}</div>`}
+const dl=n=>[...Array(n).keys()].map(i=>{const x=new Date();x.setDate(x.getDate()-n+1+i);return iso(x)});
+const setSom=v=>{S.sleep=S.sleep||{};S.sleep[iso(new Date())]=+v;save();render()};
+const setPA=v=>{const k=parseFloat(String(v).replace(",",".")),d=iso(new Date());if(!k)return;S.wt=S.wt.filter(x=>x.d!=d).concat({d,kg:k}).sort((a,b)=>a.d<b.d?-1:1);save();render()};
+const rate=()=>{const a=S.wt.filter(x=>(new Date()-dd(x.d))/864e5<=28);if(a.length>1){const sp=(dd(a[a.length-1].d)-dd(a[0].d))/864e5;if(sp>=10)return Math.min(1,Math.max(0,(a[0].kg-a[a.length-1].kg)/(sp/7)))}return .4};
+function bars(v,g,c){const mx=Math.max(g||0,...v,1),bw=300/v.length,yo=66-60*(g||0)/mx;return `<svg viewBox="0 0 320 90" role="img" aria-label="Graphique des 14 derniers jours">${v.map((x,i)=>`<rect class="b ${c||(g&&x>=g)?"p":""}" x="${10+i*bw+1.5}" y="${66-60*x/mx}" width="${bw-3}" height="${60*x/mx}" rx="2"/>`).join("")}${g?`<line x1="10" x2="310" y1="${yo}" y2="${yo}" stroke="var(--ok)" stroke-dasharray="4 4"/>`:""}<text x="10" y="84">il y a 14 jours</text><text x="310" y="84" text-anchor="end">aujourd’hui</text></svg>`}
+function chP(){const a=S.wt,g=+S.p.cible;if(a.length<2)return `<p class="mut">Ajoute une deuxième pesée pour voir la courbe.</p>`;
+ const rc=dd(S.p.race).getTime(),lt=dd(a[a.length-1].d).getTime(),t0=dd(a[0].d).getTime(),t1=Math.max(rc,lt+6048e5),r=rate(),lk=a[a.length-1].kg,ek=Math.max(55,lk-r*(t1-lt)/6048e5),v=a.map(x=>x.kg).concat([ek,g||lk]),mn=Math.min(...v)-1,mx=Math.max(...v)+1,X=t=>10+(t-t0)/(t1-t0)*300,Y=k=>10+(mx-k)*100/(mx-mn);
+ return `<svg viewBox="0 0 320 130" role="img" aria-label="Poids et projection">${g?`<line x1="10" x2="310" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="12" y="${Y(g)-4}">Objectif ${f1(g)}</text>`:""}<path d="${a.map((x,i)=>(i?"L":"M")+X(dd(x.d).getTime()).toFixed(1)+" "+Y(x.kg).toFixed(1)).join("")}" fill="none" stroke="var(--lake)" stroke-width="2.5"/><line x1="${X(lt)}" y1="${Y(lk)}" x2="310" y2="${Y(ek)}" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="310" cy="${Y(ek)}" r="4" fill="var(--hot)"/><text x="10" y="126">${fd(dd(a[0].d))}</text><text x="310" y="126" text-anchor="end">${fd(dd(S.p.race))}</text></svg><p class="mut">Trait plein : ton poids. Pointillés : où tu arrives si tu gardes ${f1(r)} kg par semaine, soit environ ${f1(ek)} kg le jour de la course.</p>`}
+function chC(){const P=pl(),cur=curW(),W=P.slice(0,cur),ac=x=>x.s.filter(s=>S.done[s.id]&&(s.k=="run"||s.k=="race")).reduce((a,s)=>a+(+(S.log[s.id]||{}).km||s.km),0),mx=Math.max(...W.map(x=>x.km),...W.map(ac),1),bw=300/Math.max(W.length,6);
+ return `<svg viewBox="0 0 320 90" role="img" aria-label="Kilomètres par semaine">${W.map((x,i)=>{const a=ac(x),X=10+i*bw;return `<rect class="b" x="${X+1}" y="${66-60*x.km/mx}" width="${bw-2}" height="${60*x.km/mx}" rx="2"/><rect class="b ${x.n==cur?"c":"p"}" x="${X+bw*.25}" y="${66-60*a/mx}" width="${bw*.5}" height="${60*a/mx}" rx="2"/>`}).join("")}<text x="10" y="84">Semaine 1</text><text x="310" y="84" text-anchor="end">Semaine ${cur}</text></svg><p class="mut">Large barre : prévu. Barre étroite : fait.</p>`}
+function vBilan(){
+ const w=lw(),D7=dl(7),D14=dl(14),st=S.steps||{},sl=S.sleep||{},kc=d=>(S.meals[d]||[]).reduce((a,m)=>a+m.kcal,0),cur=curW(),x=pl()[cur-1],tg=tgt(),A=S.adv,
+  rs=x.s.filter(s=>s.k=="run"||s.k=="race"),dn=rs.filter(s=>S.done[s.id]),kd=dn.reduce((a,s)=>a+(+(S.log[s.id]||{}).km||0),0),
+  w7=[...S.wt].reverse().find(e=>(new Date()-dd(e.d))/864e5>=7)||S.wt[0]||{kg:w},dw=w-w7.kg,
+  av=a=>{a=a.filter(v=>v>0);return a.length?a.reduce((s,v)=>s+v,0)/a.length:0},
+  TL=(l,v)=>`<div class="tile"><span>${l}</span><b class="num">${v}</b></div>`,sa=av(D7.map(d=>sl[d]||0)),ka=av(D7.map(kc));
+ return `<h1>Vue d’ensemble</h1><div class="grid" style="margin-top:12px">${TL("Poids actuel (kg)",f1(w))}${TL("Poids visé (kg)",f1(S.p.cible))}${TL("Reste (kg)",f1(Math.max(0,w-S.p.cible)))}${TL("Sorties cette semaine",dn.length+"/"+rs.length)}${TL("Km cette semaine",f1(kd)+"/"+f1(x.km))}${TL("Poids sur 7 jours (kg)",(dw>0?"+":"")+f1(dw))}${TL("Pas par jour",Math.round(av(D7.map(d=>st[d]||0))).toLocaleString("fr-FR"))}${TL("Sommeil moyen (h)",sa?f1(sa):"–")}${TL("Calories par jour",ka?Math.round(ka):"–")}</div>
+ <h2>Poids et projection</h2><div class="card">${chP()}</div>
+ <h2>Course par semaine</h2><div class="card">${chC()}</div>
+ <h2>Pas (14 jours)</h2><div class="card">${bars(D14.map(d=>st[d]||0),+S.p.pasObj||8000)}</div>
+ <h2>Sommeil (14 jours)</h2><div class="card">${bars(D14.map(d=>sl[d]||0),8)}${sleepBox()}<p class="mut">Ligne verte : 8 h. Dormir assez aide la récupération et la perte de poids.</p></div>
+ <h2>Calories (14 jours)</h2><div class="card">${bars(D14.map(kc),tg,1)}<p class="mut">${tg?"Ligne verte : ta cible.":"Renseigne ton âge et ton sexe dans Profil pour voir ta cible."}</p></div>
+ <h2>Énergie (14 jours)</h2><div class="card">${bars(D14.map(d=>(S.mood||{})[d]||0),0,1)}<p class="mut">${moodInsight()}</p></div>
+ <h2>Analyse de ma semaine</h2><div class="card">${A?`<p style="margin-top:0">${esc(A.txt)}</p><p class="mut">Bilan du ${fd(dd(A.t))}.</p>${A.aj=="alleger"?`<button class="b2" style="width:100%;margin-bottom:8px" onclick="adj(.9)">Alléger le plan de 10 %</button>`:A.aj=="augmenter"?`<button class="b2" style="width:100%;margin-bottom:8px" onclick="adj(1.05)">Augmenter le plan de 5 %</button>`:""}`:`<p class="mut" style="margin-top:0">Claude regarde ta semaine (course, poids, sommeil, pas, repas) et te dit ce qu’il en pense.</p>`}${MSG?`<p class="mut">${esc(MSG)}</p>`:""}<button class="b1" onclick="bilan()" ${BUSY?"disabled":""}>Analyser ma semaine</button></div>`}
+let THS=0;const applyTh=()=>{const t=S.theme||"auto",r=document.documentElement;if(t=="auto"){if(THS){r.removeAttribute("data-theme");THS=0}}else{r.setAttribute("data-theme",t);THS=1}};
+const ezs=()=>S.p.ez?" ("+pc(S.p.ez)+" /km)":"";
+const fmtT=m=>{let h=Math.floor(m/60),mm=Math.round(m-h*60);if(mm==60){h++;mm=0}return h+" h "+String(mm).padStart(2,"0")};
+const T2=(km,min)=>min*Math.pow(42.195/km,1.12);
+const dateOf=(n,id,i)=>{const d=mon(dd(S.p.start));d.setDate(d.getDate()+7*(n-1)+(S.mv[id]??i));return d};
+const ICN={run:"🏃",str:"💪",cross:"🚴",rest:"😴",walk:"🚶",race:"🏁",other:"✏️"};
+function runsAll(){const o=[];pl().forEach(x=>x.s.forEach((s,i)=>{if(!S.done[s.id]||!(s.k=="run"||s.k=="race"))return;const L=S.log[s.id]||{};o.push({d:iso(dateOf(x.n,s.id,i)),k:+L.km||s.km,min:+L.min||0,s,L})}));return o}
+function agenda(){const m={},add=(d,o)=>(m[d]=m[d]||[]).push(o);pl().forEach(x=>x.s.forEach((s,i)=>{if(s.k=="rest")return;add(iso(dateOf(x.n,s.id,i)),{s,done:!!S.done[s.id]})}));(S.races||[]).forEach(r=>add(r.d,{race:r}));if(S.med&&S.med.next)add(S.med.next,{med:1});return m}
+function vOutils(){return `<h1>Outils</h1><p class="mut">Tout ce qui t’aide à tenir et à te protéger. Tu peux réorganiser les blocs avec « Organiser cette page ».</p>${vSurm()}${vSerie()}${vMed()}${vRythme()}${vCal()}${vAl()}${vNu()}${vRaces()}${vShoes()}${vPj()}${vBurn()}${vRep()}${vSet()}`}
+function surm(){const td=new Date(),D7=dl(7),sl=S.sleep||{},v=D7.map(d=>sl[d]).filter(x=>x>0),R=[];let p=0;
+ const sa=v.reduce((a,b)=>a+b,0)/(v.length||1);
+ if(v.length>=3){if(sa<6.5){p+=2;R.push("Sommeil moyen de "+f1(sa)+" h : vise 7 à 8 h.")}else if(sa<7){p+=1;R.push("Sommeil un peu court ("+f1(sa)+" h en moyenne).")}}
+ const pn=[...Object.values(S.log).filter(l=>l.t&&l.pain!==""&&l.pain!=null&&(td-dd(l.t))/864e5<=7).map(l=>+l.pain),...(S.pj||[]).filter(e=>(td-dd(e.d))/864e5<=7).map(e=>+e.n)],mp=pn.length?Math.max(...pn):0;
+ if(mp>=6){p+=3;R.push("Douleur à "+mp+"/10 cette semaine.")}else if(mp>=4){p+=2;R.push("Douleur à "+mp+"/10 cette semaine.")}
+ const ra=runsAll(),km=(a,b)=>ra.filter(r=>{const x=(td-dd(r.d))/864e5;return x>=a&&x<b}).reduce((s,r)=>s+r.k,0),k7=km(0,7),k21=(km(7,14)+km(14,21)+km(21,28))/3;
+ if(k21>=3&&k7>k21*1.3){p+=2;R.push("Tes km ont augmenté de "+Math.round(100*(k7/k21-1))+" % par rapport à tes dernières semaines.")}
+ const fc=ser("fc");if(fc.length>=4){const l=fc[fc.length-1].v,b=fc.slice(-4,-1).reduce((a,x)=>a+x.v,0)/3;if(l>=b+5){p+=1;R.push("Ton pouls au repos monte ("+f1(l)+" contre "+f1(b)+").")}}
+ if(S.wt.length>1&&rate()>1){p+=1;R.push("Tu perds plus d’1 kg par semaine : mange un peu plus.")}
+ const mo=dl(5).map(d=>(S.mood||{})[d]).filter(x=>x);if(mo.length>=3&&mo.reduce((a,b)=>a+b,0)/mo.length<=2.2){p+=1;R.push("Énergie basse ces derniers jours.")}
+ return {lvl:p>=4?2:p>=2?1:0,R,p,data:v.length>=3||pn.length>0||ra.length>0}}
+function surmBanner(){const s=surm();if(s.lvl==0)return "";return `<div class="warn" ${s.lvl==1?`style="border-color:#d99a1a"`:""}><b>${s.lvl==2?"Risque de surmenage élevé":"Surveille ta fatigue"}</b><ul style="margin:6px 0 0">${s.R.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><p style="margin:6px 0 0">${s.lvl==2?"Remplace la prochaine course par de la marche ou du repos et dors davantage.":"Garde les sorties très faciles et couche-toi plus tôt cette semaine."}</p></div>`}
+function vSurm(){const s=surm();return `<h2>Forme et récupération</h2><div class="card"><b style="font-size:20px">${["🟢 Tu es en forme","🟠 À surveiller","🔴 Risque de surmenage"][s.lvl]}</b>${s.R.length?`<ul>${s.R.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:s.data?`<p class="mut">Aucun signal d’alerte cette semaine.</p>`:`<p class="mut">Note ton sommeil, tes douleurs et tes sorties : l’indice se calcule tout seul.</p>`}<p class="mut">L’indice croise sommeil, douleur, hausse des km, pouls au repos et vitesse de perte de poids. Ce n’est pas un avis médical.</p></div>`}
+function raceBanner(d0){const e=new Date(d0);e.setDate(e.getDate()+6);const a=iso(d0),b=iso(e);return (S.races||[]).filter(r=>r.d>=a&&r.d<=b).map(r=>`<div class="card" style="border-left:4px solid var(--hot)">🏁 <b>${esc(r.n)}</b> (${f1(r.km)} km) le ${fd(dd(r.d),{weekday:"long",day:"numeric",month:"long"})}. Remplace la sortie la plus proche par cette course, allège les 2 jours avant, dors bien et ne change rien (chaussures, repas, ravitaillement).</div>`).join("")}
+function vCal(){
+ const A=agenda(),b=new Date();b.setDate(1);b.setMonth(b.getMonth()+(U.cm||0));const y=b.getFullYear(),mo=b.getMonth(),first=(b.getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),td=iso(new Date());
+ let cells="";for(let i=0;i<first;i++)cells+="<div></div>";
+ for(let d=1;d<=n;d++){const k=iso(new Date(y,mo,d)),a=A[k]||[];cells+=`<button class="cd ${k==td?"td":""} ${k==U.cd?"sel":""}" onclick="U.cd='${k}';render()" aria-label="${d}"><b>${d}</b><span>${a.map(o=>o.race?"🏁":o.med?"🩺":ICN[o.s.k]).join("")}</span></button>`}
+ const sel=(U.cd&&A[U.cd])||[];
+ return `<h2>Calendrier</h2><div class="card"><div class="nv" style="margin:0 0 8px"><button onclick="U.cm=(U.cm||0)-1;render()" aria-label="Mois précédent">‹</button><div><b>${b.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</b></div><button onclick="U.cm=(U.cm||0)+1;render()" aria-label="Mois suivant">›</button></div><div class="cal">${["L","M","M","J","V","S","D"].map(x=>`<small>${x}</small>`).join("")}${cells}</div>${U.cd?`<p><b>${fd(dd(U.cd),{weekday:"long",day:"numeric",month:"long"})}</b></p>${sel.length?sel.map(o=>o.med?`<div class="it"><span>🩺 Rendez-vous médical</span></div>`:o.race?`<div class="it"><span>🏁 ${esc(o.race.n)} · ${f1(o.race.km)} km</span></div>`:`<div class="it"><span>${o.done?"✅":ICN[o.s.k]} ${esc(o.s.ti)}${o.s.km?" · "+f1(o.s.km)+" km":""}</span></div>`).join(""):`<p class="mut">Rien de prévu.</p>`}`:`<p class="mut">Touche un jour pour voir le détail.</p>`}<button class="b2" style="width:100%;margin-top:8px" onclick="icsExp()">Exporter vers mon agenda (.ics)</button>${U.ics?`<textarea rows="4" readonly onclick="this.select()">${esc(U.ics)}</textarea><p class="mut">Copie ce texte dans un fichier « cap-marathon.ics », puis importe-le dans ton agenda.</p>`:""}</div>`}
+function icsText(){const A=agenda(),p=S.p,L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cap marathon//FR","CALSCALE:GREGORIAN"],ds=s=>s.replace(/-/g,""),nx=s=>{const x=dd(s);x.setDate(x.getDate()+1);return iso(x)},ex=t=>String(t).replace(/[\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n"),
+ tm=(d,hm,add)=>{const q=String(hm||"18:00").split(":").map(Number),x=dd(d);x.setHours(q[0],q[1]+(add||0),0,0);return ds(iso(x))+"T"+String(x.getHours()).padStart(2,"0")+String(x.getMinutes()).padStart(2,"0")+"00"},
+ al=(t,d)=>["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+ex(d),"TRIGGER:"+t,"END:VALARM"],rem=+p.rem||60;let c=0;
+ Object.keys(A).sort().forEach(d=>A[d].forEach(o=>{c++;
+  if(o.med){L.push("BEGIN:VEVENT","UID:cm-med-"+d+"@cap-marathon","DTSTAMP:"+ds(iso(new Date()))+"T000000Z","DTSTART;VALUE=DATE:"+ds(d),"DTEND;VALUE=DATE:"+ds(nx(d)),"SUMMARY:"+ex("🩺 Rendez-vous médical"),...al("-PT15H","Rendez-vous médical demain"),"END:VEVENT");return}
+  if(o.race){L.push("BEGIN:VEVENT","UID:cm-"+d+"-"+c+"@cap-marathon","DTSTAMP:"+ds(iso(new Date()))+"T000000Z","DTSTART;VALUE=DATE:"+ds(d),"DTEND;VALUE=DATE:"+ds(nx(d)),"SUMMARY:"+ex("🏁 "+o.race.n),"DESCRIPTION:"+ex("Objectif : "+(o.race.goal?fmtT(o.race.goal):"finir en forme")),...al("-PT15H","Course demain"),"END:VEVENT");return}
+  const s=o.s,run=s.k=="run"||s.k=="race",dur=run?Math.min(300,Math.max(20,Math.round(s.km*(p.ez||9)))):s.k=="str"?30:45,t=(ICN[s.k]||"✏️")+" "+s.ti+(s.km?" "+f1(s.km)+" km":"");
+  L.push("BEGIN:VEVENT","UID:cm-"+d+"-"+c+"@cap-marathon","DTSTAMP:"+ds(iso(new Date()))+"T000000Z","DTSTART:"+tm(d,p.at,0),"DTEND:"+tm(d,p.at,dur),"SUMMARY:"+ex(t),"DESCRIPTION:"+ex(s.de||""),...al("-PT"+rem+"M","Dans "+rem+" min : "+t),"END:VEVENT")}));
+ const t0=iso(new Date()),un=ds(p.race)+"T235959";
+ L.push("BEGIN:VEVENT","UID:cm-coucher@cap-marathon","DTSTAMP:"+ds(t0)+"T000000Z","DTSTART:"+tm(t0,p.bed,0),"DTEND:"+tm(t0,p.bed,15),"RRULE:FREQ=DAILY;UNTIL="+un,"SUMMARY:"+ex("😴 Heure du coucher"),"DESCRIPTION:"+ex("Écran éteint, prépare ton sac pour demain."),...al("-PT30M","Dans 30 min : prépare-toi à dormir"),"END:VEVENT");
+ L.push("BEGIN:VEVENT","UID:cm-reveil@cap-marathon","DTSTAMP:"+ds(t0)+"T000000Z","DTSTART:"+tm(t0,p.wake,0),"DTEND:"+tm(t0,p.wake,15),"RRULE:FREQ=DAILY;UNTIL="+un,"SUMMARY:"+ex("⏰ Réveil"),"DESCRIPTION:"+ex("Ouvre Cap marathon : ta séance du jour t’attend."),...al("PT0M","Réveil"),"END:VEVENT");
+ L.push("END:VCALENDAR");return L.join("\r\n")}
+async function icsExp(){const t=icsText();let dl=null;try{dl=window.claude&&await claude.use("downloads")}catch(e){}
+ if(dl){try{await dl.save({filename:"cap-marathon.ics",data:t});return}catch(e){if(e&&e.code=="declined")return;U.ics=t;render();return}}
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="cap-marathon.ics";document.body.appendChild(a);a.click();a.remove()}catch(e){U.ics=t;render()}}
+function calcAl(){const k=parseFloat(String($("#tk").value).replace(",",".")),m=parseFloat(String($("#tm").value).replace(",","."));if(!k||!m||k<2||m<8){U.alm="Entre une distance d’au moins 2 km et le temps en minutes.";return render()}U.alm="";const M=T2(k,m)/42.195;S.p.tk=k;S.p.tm=m;S.p.ez=Math.round(M*1.18*100)/100;save();render()}
+function vAl(){const p=S.p,ra=runsAll().filter(r=>r.k>=2&&r.min>0).sort((a,b)=>a.d<b.d?1:-1)[0],k0=p.tk||(ra?ra.k:""),m0=p.tm||(ra?ra.min:"");
+ let out="";if(p.tk&&p.tm){const t=T2(p.tk,p.tm),M=t/42.195,pp=p.tm/p.tk;out=`<div class="grid" style="margin-top:10px"><div class="tile"><span>Facile /km</span><b class="num" style="font-size:20px">${pc(M*1.12)}–${pc(M*1.25)}</b></div><div class="tile"><span>Marathon /km</span><b class="num">${pc(M)}</b></div><div class="tile"><span>Soutenue /km</span><b class="num">${pc(pp*1.06)}</b></div></div><p>Temps estimé au marathon : entre <b>${fmtT(t)}</b> et <b>${fmtT(t*1.1)}</b>.</p><p class="mut">Estimation prudente tirée de ta course test. Elle s’affine quand tes sorties longues avancent : refais le test toutes les 4 à 6 semaines. Ton allure facile s’affiche maintenant dans le Plan.</p>`}
+ return `<h2>Mes allures</h2><div class="card"><p class="mut" style="margin-top:0">Entre une course récente faite à bon rythme, d’au moins 2 km. ${ra&&!p.tk?"J’ai pré-rempli avec ta dernière sortie.":""}</p><div class="row"><label>Distance (km)<input id="tk" type="number" step="0.1" inputmode="decimal" value="${k0}"></label><label>Temps (min)<input id="tm" type="number" step="0.1" inputmode="decimal" value="${m0}"></label></div>${U.alm?`<p class="mut">${esc(U.alm)}</p>`:""}<button class="b1" onclick="calcAl()">Calculer mes allures</button>${out}</div>`}
+function nutri(min,t){const h=min/60,g1=min>75?30:0,g2=min>150?60:min>75?45:0,eau=t>28?800:t>22?650:500;return {g1:Math.round(g1*h),g2:Math.round(g2*h),eau:Math.round(eau*h/50)*50,every:g2?Math.round(25/(g2/60)):0,sel:min>90?[300,600].map(x=>Math.round(x*h/50)*50):null}}
+function vNu(){const mn=+(U.nm||S.p.nm||120),t=+(U.nt??S.p.nt??18),r=nutri(mn,t),M=S.p.tk&&S.p.tm?T2(S.p.tk,S.p.tm)*1.05:0,j=M?nutri(M,18):null,w=lw();
+ const blk=(r,m)=>m>75?`<ul><li>Glucides : ${r.g1} à ${r.g2} g en tout, soit environ 1 gel de 25 g toutes les ${r.every} min (ou banane, pâtes de fruits).</li><li>Eau : environ ${r.eau} mL en tout, par petites gorgées régulières.</li>${r.sel?`<li>Sodium : ${r.sel[0]} à ${r.sel[1]} mg (boisson d’effort ou comprimés).</li>`:""}</ul>`:`<p>Sous 75 min : de l’eau suffit, pas besoin de glucides pendant l’effort.</p>`;
+ return `<h2>Nutrition de course</h2><div class="card"><div class="row"><label>Durée de la sortie (min)<input type="number" inputmode="numeric" value="${mn}" onchange="U.nm=this.value;S.p.nm=+this.value;save();render()"></label><label>Température (°C)<input type="number" inputmode="numeric" value="${t}" onchange="U.nt=this.value;S.p.nt=+this.value;save();render()"></label></div>${blk(r,mn)}<p class="mut">Avant : 1 à 2 g de glucides par kg, soit ${Math.round(w)} à ${Math.round(2*w)} g, 2 à 3 h avant. Teste tout à l’entraînement : rien de nouveau le jour J.</p>${j?`<p><b>Jour J (environ ${fmtT(M)})</b></p>${blk(j,M)}<p class="mut">La veille et l’avant-veille : plus de glucides (riz, pâtes, pain), sans nouveauté. Quantités à valider avec un diététicien.</p>`:`<p class="mut">Calcule tes allures pour voir ton plan du jour J.</p>`}</div>`}
+function vRaces(){const R=(S.races||[]).slice().sort((a,b)=>a.d<b.d?-1:1),p=S.p,td=new Date();
+ return `<h2>Courses d’essai</h2><div class="card">${R.map(r=>{const j=Math.ceil((dd(r.d)-td)/864e5),pv=p.tk&&p.tm?fmtT(p.tm*Math.pow(r.km/p.tk,1.06)):"";return `<div class="it"><span><b>${esc(r.n)}</b> · ${f1(r.km)} km<br><small>${fd(dd(r.d),{day:"numeric",month:"long",year:"numeric"})} · ${j>=0?"dans "+j+" jours":"passée"}${r.goal?" · objectif "+fmtT(r.goal)+" ("+pc(r.goal/r.km)+" /km)":""}${pv?" · prévu environ "+pv:""}</small></span><button onclick="delRace('${r.id}')" aria-label="Supprimer">×</button></div>`}).join("")||`<p class="mut" style="margin-top:0">Aucune course. Ajoute un 10 km ou un semi pour te tester avant le marathon.</p>`}
+ <div class="row" style="margin-top:8px"><label>Nom<input id="rn" placeholder="Ex. 10 km de ma ville"></label><label>Date<input id="rd" type="date"></label></div><div class="row" style="margin-top:8px"><label>Distance (km)<input id="rk" type="number" step="0.1" inputmode="decimal" value="10"></label><label>Objectif (min)<input id="rg" type="number" inputmode="decimal" placeholder="facultatif"></label></div><button class="b2" style="width:100%;margin-top:8px" onclick="addRace()">Ajouter la course</button></div>`}
+const addRace=()=>{const n=$("#rn").value.trim(),d=$("#rd").value,km=parseFloat(String($("#rk").value).replace(",",".")),g=parseFloat(String($("#rg").value).replace(",","."));if(!n||!d||!km)return;(S.races=S.races||[]).push({id:"r"+Date.now(),n:n.slice(0,40),d,km,goal:g||0});save();render()};
+const delRace=id=>{S.races=S.races.filter(r=>r.id!=id);save();render()};
+function shoeKm(s){return (+s.km0||0)+runsAll().filter(r=>r.d>=s.d&&(!s.end||r.d<=s.end)).reduce((a,r)=>a+r.k,0)}
+function vShoes(){const L=S.shoes||[];return `<h2>Chaussures</h2><div class="card">${L.map((s,i)=>{const km=shoeKm(s),w=Math.min(100,km/7),c=km>=700?"var(--hot)":km>=600?"#d99a1a":"var(--ok)";return `<div class="it" style="display:block"><b>${esc(s.n)}</b>${s.end?" (retirée)":""}<div style="height:8px;border-radius:4px;background:var(--line);margin:6px 0"><div style="height:8px;border-radius:4px;width:${w}%;background:${c}"></div></div><small>${f1(km)} km sur 700${km>=700?" : à remplacer":km>=600?" : bientôt à changer":""}</small>${s.end?"":` <button class="b2" style="padding:4px 10px;font-size:13px;flex:none" onclick="endShoe(${i})">Retirer</button>`}</div>`}).join("")||`<p class="mut" style="margin-top:0">Ajoute tes chaussures de course pour suivre leur usure.</p>`}
+ <div class="row" style="margin-top:8px"><label>Modèle<input id="sn" placeholder="Ex. Nike Pegasus"></label><label>Km déjà faits<input id="sk" type="number" inputmode="decimal" value="0"></label></div><button class="b2" style="width:100%;margin-top:8px" onclick="addShoe()">Ajouter une paire</button><p class="mut">Les km de tes sorties comptent pour les paires non retirées : retire l’ancienne quand tu changes.</p></div>`}
+const addShoe=()=>{const n=$("#sn").value.trim();if(!n)return;(S.shoes=S.shoes||[]).push({n:n.slice(0,40),km0:+$("#sk").value||0,d:iso(new Date())});save();render()};
+const endShoe=i=>{S.shoes[i].end=iso(new Date());save();render()};
+const ZN=[["dos","Dos",60,80],["hd","Hanche droite",42,112],["hg","Hanche gauche",78,112],["gd","Genou droit",44,158],["gg","Genou gauche",76,158],["td","Tibia droit",44,196],["tg","Tibia gauche",76,196],["cd","Cheville droite",44,232],["cg","Cheville gauche",76,232],["pd","Pied droit (plante)",38,256],["pg","Pied gauche (plante)",82,256]];
+const zn=id=>(ZN.find(z=>z[0]==id)||[0,id])[1];
+function vPj(){const E=S.pj||[],td=new Date(),mx=z=>Math.max(-1,...E.filter(e=>e.z==z&&(td-dd(e.d))/864e5<=14).map(e=>+e.n)),sel=U.pz||"";
+ const dots=ZN.map(([id,l,x,y])=>{const m=mx(id),c=m<0?"var(--line)":m>=6?"var(--hot)":m>=4?"#d99a1a":"var(--ok)";return `<circle cx="${x}" cy="${y}" r="${id==sel?11:8}" fill="${c}" stroke="${id==sel?"var(--ink)":"none"}" stroke-width="2" tabindex="0" role="button" aria-label="${l}" style="cursor:pointer" onclick="U.pz='${id}';render()" onkeydown="if(event.key=='Enter')this.dispatchEvent(new Event('click'))"/>`}).join("");
+ return `<h2>Journal de douleur</h2><div class="card"><svg viewBox="0 0 120 275" style="max-width:150px;margin:0 auto" role="group" aria-label="Corps humain vu de face"><circle cx="60" cy="20" r="12" fill="none" stroke="var(--mut)" stroke-width="2"/><path d="M60 32V105M34 52H86M60 105L44 250M60 105L76 250" fill="none" stroke="var(--mut)" stroke-width="2"/>${dots}</svg><p class="mut" style="text-align:center">Vue de face : ta gauche est à droite de l’image. Gris : rien, vert, orange, rouge : douleur max des 14 derniers jours.</p>
+ ${sel?`<p><b>${zn(sel)}</b></p><div class="row"><label>Douleur /10<select id="pn">${[...Array(11).keys()].map(n=>`<option>${n}</option>`).join("")}</select></label><label>Quand<select id="pm"><option>Pendant la course</option><option>Après la course</option><option>Le lendemain matin</option><option>Au repos</option></select></label></div><label style="margin-top:8px">Note (facultatif)<input id="pt" placeholder="Ex. piqûre sous le talon"></label><button class="b1" onclick="addPj()">Noter cette douleur</button>`:`<p class="mut">Touche la zone douloureuse sur le dessin pour la noter.</p>`}
+ ${E.length?`<div style="max-height:240px;overflow-y:auto;margin-top:8px">${E.slice().reverse().slice(0,20).map(e=>`<div class="it"><span><b>${fd(dd(e.d))}</b> · ${esc(zn(e.z))} · ${e.n}/10<br><small>${esc(e.m)}${e.t?" · "+esc(e.t):""}</small></span></div>`).join("")}</div><button class="b2" style="width:100%;margin-top:8px" onclick="U.pxt=pjTxt();render()">Préparer un résumé pour mon kiné</button>${U.pxt?`<textarea rows="6" readonly onclick="this.select()">${esc(U.pxt)}</textarea>`:""}`:""}</div>`}
+const addPj=()=>{(S.pj=S.pj||[]).push({d:iso(new Date()),z:U.pz,n:+$("#pn").value,m:$("#pm").value,t:$("#pt").value.trim().slice(0,100)});save();render()};
+const pjTxt=()=>"Journal de douleur (Cap marathon)\n"+(S.pj||[]).slice(-30).map(e=>`${e.d} · ${zn(e.z)} · ${e.n}/10 · ${e.m}${e.t?" · "+e.t:""}`).join("\n");
+const burnD=d=>Math.round(runsAll().filter(r=>r.d==d).reduce((a,r)=>a+r.k*lw(),0));
+function burnLine(tg,eat){const b=burnD(iso(new Date()));return b?`<p class="mut">Course d’aujourd’hui : environ ${b} kcal brûlées${tg?`, il te reste environ ${Math.max(0,tg+b-eat)} kcal.`:"."}</p>`:""}
+function vBurn(){const ra=runsAll(),w=dl(7).reduce((a,d)=>a+burnD(d),0),tot=Math.round(ra.reduce((a,r)=>a+r.k*lw(),0));return `<h2>Calories brûlées</h2><div class="card"><div class="grid" style="grid-template-columns:1fr 1fr"><div class="tile"><span>7 derniers jours</span><b class="num">${w}</b></div><div class="tile"><span>Depuis le début</span><b class="num">${tot}</b></div></div><p class="mut">Estimation : environ 1 kcal par kg et par km couru. Elle ajuste ta cible du jour dans Suivi.</p></div>`}
+async function rapport(){if(BUSY)return;BUSY=true;MSG="";render();
+ try{const sm=window.claude&&await claude.use("sample");if(!sm)throw{code:"none"};const mo=iso(new Date()).slice(0,7),ra=runsAll().filter(r=>r.d.slice(0,7)==mo),kc=d=>(S.meals[d]||[]).reduce((a,m)=>a+m.kcal,0),days=Object.keys(S.meals).filter(d=>d.slice(0,7)==mo&&S.meals[d].length),wm=S.wt.filter(x=>x.d.slice(0,7)==mo),sl=Object.entries(S.sleep||{}).filter(([d,v])=>d.slice(0,7)==mo&&v>0).map(([,v])=>v);
+  const data={mois:mo,sorties:ra.length,km:Math.round(ra.reduce((a,r)=>a+r.k,0)*10)/10,plusLongue:Math.max(0,...ra.map(r=>r.k)),poids:wm.length?[wm[0].kg,wm[wm.length-1].kg]:null,poidsVise:S.p.cible,sommeilMoyen:sl.length?Math.round(sl.reduce((a,b)=>a+b,0)/sl.length*10)/10:null,kcalMoyen:days.length?Math.round(days.reduce((a,d)=>a+kc(d),0)/days.length):null,douleurs:(S.pj||[]).filter(e=>e.d.slice(0,7)==mo).map(e=>({zone:zn(e.z),n:e.n})),semaine:curW(),sur:nW(),alertes:surm().R,energie:Object.entries(S.mood||{}).filter(([d])=>d.slice(0,7)==mo).map(([,v])=>v)};
+  const r=await sm.json(`Tu es coach de course à pied et diététicien du sport. Voici le mois d’un coureur de ${f1(S.p.taille/100)} m, parti de ${f1(S.p.poids0)} kg${who()}, qui prépare un marathon : ${JSON.stringify(data)}. Écris en français simple un rapport mensuel honnête et encourageant, sans inventer de données absentes. JSON uniquement : {"resume":"3 à 4 phrases","forts":["2 à 3 points forts"],"ameliorer":["2 à 3 points à améliorer"],"objectif":"un objectif précis pour le mois prochain"}`,{cache:false});
+  if(!r||!r.resume)throw{};S.rep={m:mo,t:iso(new Date()),resume:String(r.resume),forts:(r.forts||[]).map(String),ameliorer:(r.ameliorer||[]).map(String),objectif:String(r.objectif||"")};BUSY=false;save();render()}catch(e){fail(e)}}
+function vRep(){const R=S.rep;return `<h2>Rapport du mois</h2><div class="card">${R?`<p class="mut" style="margin-top:0">Rapport du ${fd(dd(R.t))}</p><p>${esc(R.resume)}</p><b>Points forts</b><ul>${R.forts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><b>À améliorer</b><ul>${R.ameliorer.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><b>Objectif du mois prochain :</b> ${esc(R.objectif)}</p>`:`<p class="mut" style="margin-top:0">Claude fait le bilan de ton mois : km, poids, sommeil, repas, douleurs.</p>`}${MSG?`<p class="mut">${esc(MSG)}</p>`:""}<button class="b1" onclick="rapport()" ${BUSY?"disabled":""}>Générer le rapport du mois</button></div>`}
+function snaps(){const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY+".snap."))o.push(k)}}catch(e){}return o.sort().reverse()}
+const restoreSnap=k=>{try{const o=JSON.parse(localStorage.getItem(k));o.ph=S.ph||[];S=mg(o);save();render()}catch(e){}};
+const setTh=v=>{S.theme=v;save();render()};
+const exp=()=>{$("#bk").value=JSON.stringify({...S,ph:[]})};
+const imp=()=>{try{const o=JSON.parse($("#bk").value);o.ph=S.ph||[];S=mg(o);save();render()}catch(e){$("#bk").value="Texte invalide."}};
+function vSet(){const sn=snaps();return `<h2>Réglages et sauvegarde</h2><div class="card"><b>Apparence</b><div class="row" style="margin:8px 0">${[["auto","Auto"],["light","Clair"],["dark","Sombre"]].map(([v,l])=>`<button class="b2" style="${(S.theme||"auto")==v?"border-color:var(--lake);color:var(--lake)":""}" onclick="setTh('${v}')">${l}</button>`).join("")}</div><b>Copie de secours</b><p class="mut">Une copie est faite chaque semaine dans ce navigateur, sans les photos.</p>${sn.map(k=>`<div class="it"><span>Copie du ${fd(dd(k.slice(-10)))}</span><button class="b2" style="flex:none;padding:4px 10px;font-size:13px" onclick="restoreSnap('${k}')">Restaurer</button></div>`).join("")}<p class="mut">Pour changer d’appareil : exporte ton suivi en texte, colle-le sur l’autre appareil, puis touche Importer.</p><textarea id="bk" rows="3"></textarea><div class="row" style="margin-top:8px"><button class="b2" onclick="exp()">Exporter</button><button class="b2" onclick="imp()">Importer</button></div></div>`}
+const hm=h=>{let a=Math.floor(h),b=Math.round((h-a)*60);if(b==60){a++;b=0}return a+" h "+String(b).padStart(2,"0")};
+const toMin=t=>{const q=String(t).split(":").map(Number);return q[0]*60+q[1]};
+const bedFor=()=>{const m=(((toMin(S.p.wake||"06:30")-480)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+function setSl(k,v){const td=iso(new Date());S.sleepT=S.sleepT||{};const T=S.sleepT[td]=S.sleepT[td]||{};if(v)T[k]=v;else delete T[k];S.sleep=S.sleep||{};if(T.b&&T.w){let d=toMin(T.w)-toMin(T.b);if(d<=0)d+=1440;S.sleep[td]=Math.round(d/6)/10}else delete S.sleep[td];save();render()}
+function sleepBox(){const td=iso(new Date()),T=(S.sleepT||{})[td]||{},h=(S.sleep||{})[td];
+ return `<div class="row" style="margin-top:8px"><label>Couché hier à<input type="time" value="${T.b||""}" onchange="setSl('b',this.value)"></label><label>Réveil ce matin à<input type="time" value="${T.w||""}" onchange="setSl('w',this.value)"></label></div>${h?`<p style="margin:6px 0 0"><b>${hm(h)} de sommeil</b>${h<7?" : un peu court, vise 7 à 8 h.":h>=7?" : bien !":""}</p>`:""}<p class="mut">Pour te réveiller à ${S.p.wake||"06:30"} et dormir 8 h, couche-toi à ${bedFor()}.</p>`}
+const findO=id=>{for(const x of pl0())for(const s of x.s)if(s.id==id)return s;return null};
+const ALT=[["walk","Marche rapide (45 min)","45’ de marche rapide, à un rythme où tu peux parler."],["walk","Marche tranquille (30 min)","30’ de marche tranquille, pour bouger sans te fatiguer."],["str","Renfo cheville, mollets, fessiers","20’ de renfo : voir les exercices."],["str","Étirements et mobilité (20 min)","20’ d’étirements doux : mollets, plante du pied, hanches, dos."],["rest","Repos complet","Jambes légères, hydrate-toi, dors bien."]];
+const ACT=[["walk","Marche"],["walk","Marche rapide"],["cross","Vélo"],["cross","Natation"],["cross","Elliptique"],["run","Course"],["str","Renfo"],["str","Étirements ou yoga"],["other","Autre (je l’écris)"],["rest","Repos"]];
+function swPanel(id,wh){if(U.sw!=id||(U.swW||"list")!=wh)return "";const o=findO(id),L=S.log[id]||{};
+ return `<div class="card" style="margin:8px 0 0"><b>Qu’as-tu fait, ou que veux-tu faire ?</b><div class="row" style="margin-top:6px"><label>Activité<select id="swa">${ACT.map((a,i)=>`<option value="${i}">${a[1]}</option>`).join("")}</select></label><label>Durée (min)<input id="swd" type="number" inputmode="numeric" value="${L.min||""}" placeholder="40"></label></div><div class="row" style="margin-top:6px"><label>Km (facultatif)<input id="swk" type="number" step="0.1" inputmode="decimal"></label><label>Précision (facultatif)<input id="swt" placeholder="Ex. avec un ami"></label></div><button class="b1" onclick="saveSub('${id}',1)">Enregistrer comme faite</button><button class="b2" style="width:100%;margin-top:6px" onclick="saveSub('${id}',0)">Remplacer la séance (pas encore faite)</button>${o&&o.k=="run"?`<button class="b2" style="width:100%;margin-top:6px" onclick="doSub('${id}',-1)">Course plus courte (60 % des km)</button>`:""}${S.sub&&S.sub[id]?`<button class="b2" style="width:100%;margin-top:6px" onclick="undoSub('${id}')">Remettre la séance d’origine</button>`:""}</div>`}
+const saveSub=(id,done)=>{const a=ACT[+$("#swa").value],min=parseFloat($("#swd").value)||0,km=parseFloat(String($("#swk").value).replace(",","."))||0,t=$("#swt").value.trim().slice(0,40),au=a[1].startsWith("Autre");
+ if(au&&!t)return;const ti=(au?t:a[1])+(min?" · "+min+" min":"")+(!au&&t?" · "+t:"");
+ S.sub=S.sub||{};S.sub[id]={k:a[0],ti,de:"Séance choisie par toi.",km:a[0]=="run"?km:0};
+ if(done){S.done[id]=true;S.log[id]={...(S.log[id]||{}),min:min||"",km:km||"",t:iso(new Date())}}
+ U.sw="";save();render()};
+function pickDay(w,j){if(U.sd&&U.sd.w==w&&U.sd.j==j){U.sd=null;U.sw="";return render()}const x=pl()[w-1],o=x.s.map((s,q)=>({s,q})).filter(o=>(S.mv[o.s.id]??o.q)==j);U.sd={w,j};U.swW="day";U.sw=o[0]?o[0].s.id:"";render()}
+function dayPanel(x){if(!U.sd||U.sd.w!=x.n)return "";const j=U.sd.j,d=mon(dd(S.p.start));d.setDate(d.getDate()+7*(x.n-1)+j);const ss=x.s.map((s,q)=>({s,q})).filter(o=>(S.mv[o.s.id]??o.q)==j).map(o=>o.s);
+ return `<div class="card" style="border-left:4px solid var(--lake)"><b>${fd(d,{weekday:"long",day:"numeric",month:"long"})}</b>${ss.length?ss.map(s=>`<div class="s ${S.done[s.id]?"d":""}" style="margin:8px 0 0"><button class="ck" onclick="tgl('${s.id}')" aria-label="Séance faite">${S.done[s.id]?"✓":""}</button><div class="sb"><div class="st">${s.sub?"🔁 ":""}${ICN[s.k]||"✏️"} ${esc(s.ti)}${s.km?" · "+f1(s.km)+" km":""}</div><p>${esc(s.de||"")}</p>${(S.log[s.id]||{}).min?`<p><b>Fait : ${S.log[s.id].min} min</b></p>`:""}<button class="b2" style="padding:4px 10px;font-size:13px;margin-top:4px" onclick="U.swW='day';U.sw=U.sw=='${s.id}'?'':'${s.id}';render()">${s.sub?"Changé · modifier":"Changer"}</button>${swPanel(s.id,'day')}</div></div>`).join(""):`<p class="mut">Rien de prévu ce jour-là.</p>`}<button class="b2" style="width:100%;margin-top:8px" onclick="U.sd=null;U.sw='';render()">Fermer</button></div>`}
+const doSub=(id,i)=>{const o=findO(id);if(!o)return;S.sub=S.sub||{};S.sub[id]=i>=0?{k:ALT[i][0],ti:ALT[i][1],de:ALT[i][2],km:0}:{k:"run",ti:"Course plus courte",de:o.de,km:Math.max(1,Math.round(o.km*.6*2)/2)};U.sw="";save();render()};
+const doSubTxt=id=>{const t=$("#swt").value.trim();if(!t)return;S.sub=S.sub||{};S.sub[id]={k:"other",ti:t.slice(0,60),de:"Séance choisie par toi.",km:0};U.sw="";save();render()};
+const undoSub=id=>{delete S.sub[id];U.sw="";save();render()};
+function todayCard(){const td=iso(new Date()),A=(agenda()[td]||[]).filter(o=>o.s);
+ return `<div class="card"><b style="font-size:20px">Aujourd’hui</b> <span class="mut">${fd(new Date(),{weekday:"long",day:"numeric",month:"long"})}</span>${A.length?A.map(o=>`<div class="s ${o.done?"d":""}" style="margin:8px 0 0"><button class="ck" onclick="tgl('${o.s.id}')" aria-label="Séance faite">${o.done?"✓":""}</button><div class="sb"><div class="st">${ICN[o.s.k]||"✏️"} ${esc(o.s.ti)}${o.s.km?" · "+f1(o.s.km)+" km":""}</div><p>${esc(o.s.de||"")}</p><button class="b2" style="padding:4px 10px;font-size:13px;margin-top:4px" onclick="U.swW='today';U.sw=U.sw=='${o.s.id}'?'':'${o.s.id}';render()">${o.s.sub?"Changé · modifier":"Changer"}</button>${swPanel(o.s.id,'today')}</div></div>`).join(""):`<p class="mut">Repos aujourd’hui : rien à cocher.</p>`}<p style="margin:12px 0 0"><b>Ta nuit</b></p>${sleepBox()}${moodBox()}<p class="mut" style="margin:10px 0 0">🔥 ${serie().cur} jour${serie().cur>1?"s":""} tenu${serie().cur>1?"s":""} d’affilée</p></div>`}
+function vRythme(){const p=S.p;return `<h2>Mon rythme et mes rappels</h2><div class="card"><div class="row"><label>Réveil<input type="time" value="${p.wake}" onchange="sp('wake',this.value)"></label><label>Coucher visé<input type="time" value="${p.bed}" onchange="sp('bed',this.value)"></label></div><div class="row" style="margin-top:8px"><label>Heure des séances<input type="time" value="${p.at}" onchange="sp('at',this.value)"></label><label>Rappel avant (min)<input type="number" inputmode="numeric" value="${p.rem}" onchange="sp('rem',this.value,1)"></label></div><p class="mut">L’appli ne peut pas t’envoyer de notifications toute seule. L’export agenda (.ics) crée tes séances à cette heure avec une alarme avant chacune, plus un rappel de coucher et un réveil chaque jour. C’est ton agenda (Apple Calendrier, Google Agenda) qui sonne.</p></div>`}
+const MO=["😫","😕","😐","🙂","😄"];
+const setMood=n=>{S.mood=S.mood||{};const td=iso(new Date());if(S.mood[td]==n)delete S.mood[td];else S.mood[td]=n;save();render()};
+function moodBox(){const v=(S.mood||{})[iso(new Date())];return `<p style="margin:12px 0 0"><b>Ton énergie aujourd’hui</b></p><div class="row" style="margin-top:6px">${MO.map((e,i)=>`<button class="b2" style="font-size:22px;padding:6px 0;${v==i+1?"border-color:var(--lake);background:color-mix(in srgb,var(--lake) 18%,var(--card))":""}" onclick="setMood(${i+1})" aria-label="Énergie ${i+1} sur 5">${e}</button>`).join("")}</div>`}
+function moodInsight(){const M=S.mood||{},sl=S.sleep||{},a=[],b=[];Object.keys(M).forEach(d=>{const h=sl[d];if(h>0)(h>=7?a:b).push(M[d])});const av=l=>l.reduce((s,v)=>s+v,0)/l.length;if(a.length>=3&&b.length>=3)return `Quand tu dors 7 h ou plus, ton énergie moyenne est de ${f1(av(a))}/5, contre ${f1(av(b))}/5 quand tu dors moins.`;return "Note ton énergie et ton sommeil quelques jours pour voir le lien entre les deux."}
+function serie(){const A=agenda(),td=iso(new Date());let run=0,best=0;
+ for(let d=mon(dd(S.p.start));iso(d)<=td;d.setDate(d.getDate()+1)){const k=iso(d),a=(A[k]||[]).filter(o=>o.s),ok=a.every(o=>o.done);if(k==td&&!ok)continue;if(ok){run++;best=Math.max(best,run)}else run=0}
+ return {cur:run,best}}
+function vSerie(){const s=serie(),B=[3,7,14,30,60,100];return `<h2>Série et badges</h2><div class="card"><div class="grid" style="grid-template-columns:1fr 1fr"><div class="tile"><span>Série en cours</span><b class="num">🔥 ${s.cur}</b></div><div class="tile"><span>Meilleure série</span><b class="num">${s.best}</b></div></div><div class="row" style="margin-top:8px;flex-wrap:wrap">${B.map(n=>`<span class="chip ${s.best>=n?"ok":""}" style="flex:none;padding:6px 10px">${n} j</span>`).join("")}</div><p class="mut">Un jour compte quand tu as fait tout ce qui était prévu, repos compris. Si tu changes une séance, la nouvelle compte.</p></div>`}
+function rattrapage(){const cur=curW();if(cur<3||S.ratD==iso(mon(new Date())))return "";const P=pl();let n=0,mi=0;[cur-2,cur-1].forEach(w=>P[w-1].s.forEach(s=>{if(s.k=="run"){n++;if(!S.done[s.id])mi++}}));
+ if(!n||mi/n<.5)return "";const far=(dd(S.p.race)-new Date())/6048e5>8&&(S.p.shift||0)<4;
+ return `<div class="warn" style="border-color:#d99a1a"><b>Tu as manqué ${mi} sortie${mi>1?"s":""} sur ${n} ces 2 dernières semaines</b><p style="margin:6px 0">Ne rattrape jamais en doublant les kilomètres : c’est comme ça qu’on se blesse. Reprends en douceur.</p><button class="b2" style="width:100%;margin:3px 0" onclick="adj(.9)">Alléger de 10 % ce plan</button>${far?`<button class="b2" style="width:100%;margin:3px 0" onclick="pushRace()">Repousser le marathon d’une semaine</button>`:""}<button class="b2" style="width:100%;margin:3px 0" onclick="S.ratD=iso(mon(new Date()));save();render()">Compris, je continue</button><p class="mut" style="margin:6px 0 0">Repousser la course allonge le plan et adoucit la montée (4 semaines au maximum).</p></div>`}
+const pushRace=()=>{if((S.p.shift||0)>=4)return;const d=dd(S.p.race);d.setDate(d.getDate()+7);S.p.race=iso(d);S.p.shift=(S.p.shift||0)+1;save();render()};
+function medBanner(){const m=S.med||{};if(m.done||curW()<2||(m.snooze&&iso(new Date())<m.snooze))return "";return `<div class="card" style="border-left:4px solid var(--hot)"><b>Bilan médical avant de monter en charge</b><p style="margin:6px 0">Avant de monter en charge, et surtout si tu as du poids à perdre ou des blessures passées, parle de ton projet marathon à ton médecin : tension et cœur à l’effort, prise de sang (cholestérol, glycémie) et avis sur la cheville.</p><div class="row"><button class="b2" onclick="medDone()">C’est fait</button><button class="b2" onclick="medSnooze()">Rappel dans 2 semaines</button></div></div>`}
+const medDone=()=>{S.med.done=iso(new Date());save();render()};
+const medSnooze=()=>{const d=new Date();d.setDate(d.getDate()+14);S.med.snooze=iso(d);save();render()};
+function vMed(){const m=S.med||{};return `<h2>Suivi médical</h2><div class="card">${m.done?`<p style="margin-top:0">✅ Bilan médical fait le ${fd(dd(m.done))}.</p>`:`<p class="mut" style="margin-top:0">Pas encore de bilan noté. L’appli te le rappelle dans le Plan.</p><button class="b2" style="width:100%" onclick="medDone()">J’ai fait mon bilan médical</button>`}<label style="margin-top:8px">Prochain rendez-vous (médecin, kiné)<input type="date" value="${m.next||""}" onchange="S.med.next=this.value;save();render()"></label><p class="mut">Ce rendez-vous apparaît dans le calendrier et dans l’export agenda. À demander : tension, ECG d’effort, prise de sang, avis sur la cheville et le pied. L’appli ne remplace pas un avis médical.</p></div>`}
+const tgl=id=>{S.done[id]=!S.done[id];save();render()};
+const lg=(id,k,v)=>{const l=S.log[id]=S.log[id]||{};l[k]=v===""?"":+v;l.t=iso(new Date());save();if(k=="pain")render()};
+const sp=(k,v,n)=>{S.p[k]=n&&v!==""?+v:v;save();render()};
+const addW=()=>{const d=$("#wd").value,k=parseFloat(String($("#wk").value).replace(",","."));if(!d||!k)return;S.wt=S.wt.filter(x=>x.d!=d).concat({d,kg:k}).sort((a,b)=>a.d<b.d?-1:1);save();render()};
+const addF=()=>{const o={};["kcal","prot","eau"].forEach(k=>{const v=parseFloat($("#f"+k).value);if(v)o[k]=v});S.food[iso(new Date())]=o;save();render()};
+function render(){const y=scrollY;applyTh();$("#v").innerHTML=U.t=="plan"?vPlan():U.t=="suivi"?mod("suivi",vSuivi()+vEvo()+vPas()+vFoto()):U.t=="sante"?mod("sante",vSante()):U.t=="bilan"?mod("bilan",vBilan()):U.t=="outils"?mod("outils",vOutils()):vProfil();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==U.t));scrollTo(0,y)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{U.t=b.dataset.t;U.ed=0;render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
